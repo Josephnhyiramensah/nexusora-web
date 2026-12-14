@@ -37,7 +37,7 @@ export default function Home() {
           <aside className="hero__panel" aria-hidden="true">
             <div className="orbit">
               <span className="orbit__ring orbit__ring--a" /><span className="orbit__ring orbit__ring--b" />
-              <div className="orbit__core"><img src="/brand/nexusora-mark-light.png" alt="" width="119" height="118" /></div>
+              <div className="orbit__core"><img src="/brand/nexusora-mark-white.svg" alt="" width="72" height="66" /></div>
               <div className="orbit__spin">
                 <span className="orbit__node" style={{ '--a': '0deg' }}><i><Icon name="code" size={20} /></i></span>
                 <span className="orbit__node" style={{ '--a': '90deg' }}><i><Icon name="server" size={20} /></i></span>

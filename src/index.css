@@ -1,12 +1,13 @@
 /* ============================================================
    Nexusora Technologies — design system
-   Brand: logo navy + logo gold, royal blue accent (shared with Workforce)
+   Brand: logo navy + logo gold, with Workforce's deep navy, royal blue,
+   surfaces and status colours so the company site and products match
    Type: Space Grotesk (headings) + Inter (body)
    ============================================================ */
 
 :root {
   /* Brand palette */
-  --ink:        #072447;   /* deepest navy — footer, dark sections */
+  --ink:        #012158;   /* deep navy (Workforce --navy) — footer, dark sections */
   --navy:       #0E396D;   /* logo navy — primary brand colour */
   --navy-600:   #1B4F8F;   /* lighter navy — hovers, secondary text links */
   --navy-300:   #7F9CC6;   /* navy tint — lines on dark */
@@ -15,10 +16,13 @@
   --gold:       #D89D0C;   /* logo gold — primary buttons, highlights */
   --gold-600:   #A87A08;   /* gold for text on light backgrounds */
   --gold-soft:  #F0BE3E;   /* gold for text on dark backgrounds */
+  --orange:     #FD9C09;   /* Workforce orange — badges, small highlights */
+  --success:    #1F9D57;   /* Workforce green — live / available states */
+  --sky:        #EAF2FD;   /* Workforce blue-050 — icon tiles, soft fills */
 
   --paper:      #ffffff;
-  --surface:    #f5f7fb;   /* light section background */
-  --mist:       #e7edf6;   /* hairlines, chips */
+  --surface:    #eef2f8;   /* Workforce canvas — light section background */
+  --mist:       #e6ebf3;   /* Workforce line — hairlines, chips */
   --slate:      #586580;   /* muted text */
   --body:       #16223d;   /* body text on light */
 

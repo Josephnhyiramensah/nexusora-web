@@ -42,7 +42,7 @@ export const pages = [
   {
     path: '/contact',
     title: t('Contact Us'),
-    description: `Call or WhatsApp ${company.phoneLocal}, email ${company.email}, or visit our offices in Atonsu, Kumasi and Taiman, Accra.`,
+    description: `Call or WhatsApp ${company.lines.map(l => l.local).join(' or ')}, email ${company.email}, or visit our offices in Atonsu, Kumasi and Taiman, Accra.`,
   },
 ]
 

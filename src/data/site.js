@@ -14,7 +14,11 @@ export const company = {
   phoneLocal: '054 821 1310',
   phone2: '+233 24 301 0495',
   phone2Local: '024 301 0495',
-  whatsapp: '233548211310',
+  // Both lines take calls and WhatsApp.
+  lines: [
+    { local: '054 821 1310', intl: '+233548211310', wa: '233548211310' },
+    { local: '024 301 0495', intl: '+233243010495', wa: '233243010495' },
+  ],
   hours: 'Monday to Saturday, 7:00 to 17:30',
   web: 'nexusoratech.com',
   booksUrl: 'https://nexusorabooks.com',
@@ -26,8 +30,8 @@ export const company = {
 }
 
 export const tel = (n) => `tel:${n.replace(/\s/g, '')}`
-export const whatsappLink = (text = '') =>
-  `https://wa.me/${company.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`
+export const whatsappLink = (text = '', number = company.lines[0].wa) =>
+  `https://wa.me/${number}${text ? `?text=${encodeURIComponent(text)}` : ''}`
 
 export const products = [
   {
@@ -57,6 +61,7 @@ export const products = [
   {
     slug: 'workforce',
     name: 'Nexusora Workforce',
+    domain: 'https://nexusoraworkforce.com', // registered; shown once the platform is hosted publicly
     tag: 'HR & payroll platform',
     summary: 'Multi-tenant HR and payroll for teams that have outgrown spreadsheets — accurate, auditable and built for multi-branch, multi-country organisations.',
     points: ['Employee profiles & records', 'Payroll runs & payslips', 'Attendance & leave', 'Workforce Intelligence (AI)'],
@@ -153,11 +158,11 @@ export const nav = [
   },
 ]
 
+// Facts only. Counts (clients, people trained) are added once we track them.
 export const stats = [
-  { value: '6', label: 'Service divisions', sub: 'Full-spectrum IT under one roof' },
-  { value: '5+', label: 'Years of expertise', sub: 'Software, data & networks' },
-  { value: '50+', label: 'Clients served', sub: 'SMEs, schools & enterprises' },
-  { value: '100+', label: 'Students trained', sub: 'Nexusora Academy graduates' },
+  { value: '2025', label: 'Founded in Kumasi' },
+  { value: '2', label: 'Offices, Kumasi and Accra' },
+  { value: '3', label: 'Live software platforms' },
 ]
 
 export const clients = [

@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { nav, company, tel, whatsappLink } from '../data/site.js'
+import { nav } from '../data/site.js'
 import { Icon } from './Icons.jsx'
 import Logo from './Logo.jsx'
 
@@ -51,7 +51,6 @@ export default function Navbar() {
         </nav>
 
         <div className="nav__cta">
-          <a href={tel(company.phone)} className="nav__phone"><Icon name="phone" size={17} /> {company.phoneLocal}</a>
           <Link to="/contact" className="btn btn--navy nav__get">Request a quote</Link>
         </div>
 
@@ -111,9 +110,7 @@ export default function Navbar() {
         ))}
         <Link to="/contact" className="drawer__trigger">Contact</Link>
         <div className="drawer__cta">
-          <a href={tel(company.phone)} className="btn btn--navy"><Icon name="phone" size={17} /> Call {company.phoneLocal}</a>
-          <a href={whatsappLink()} className="btn btn--ghost" target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={17} /> WhatsApp</a>
-          <Link to="/contact" className="btn">Request a quote</Link>
+          <Link to="/contact" className="btn btn--navy">Request a quote</Link>
         </div>
       </div>
       {mobile && <div className="drawer__scrim" onClick={() => setMobile(false)} />}

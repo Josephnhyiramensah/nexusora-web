@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { company, products, services, tel, whatsappLink } from '../data/site.js'
+import { company, products, services, whatsappLink } from '../data/site.js'
 import { Icon } from './Icons.jsx'
 import Logo from './Logo.jsx'
 
@@ -12,9 +12,15 @@ export default function Footer() {
           <div className="footer__brand">
             <Logo light />
             <p className="footer__blurb">{company.blurb}</p>
-            <a href={tel(company.phone)} className="footer__contact"><Icon name="phone" size={18} /> {company.phoneLocal}</a>
-            <a href={whatsappLink()} className="footer__contact" target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} /> WhatsApp {company.phoneLocal}</a>
-            <a href={tel(company.phone2)} className="footer__contact"><Icon name="phone" size={18} /> {company.phone2Local}</a>
+            <div className="footer__lines">
+              <div className="footer__lines-label"><Icon name="phone" size={18} /> Call / WhatsApp</div>
+              {company.lines.map(l => (
+                <div key={l.local} className="footer__line">
+                  <a href={`tel:${l.intl}`}>{l.local}</a>
+                  <a href={whatsappLink('', l.wa)} className="footer__wa" target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${l.local}`}><Icon name="whatsapp" size={17} /></a>
+                </div>
+              ))}
+            </div>
             <a href={`mailto:${company.email}`} className="footer__contact"><Icon name="mail" size={18} /> {company.email}</a>
           </div>
 
