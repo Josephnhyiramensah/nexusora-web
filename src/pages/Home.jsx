@@ -142,7 +142,7 @@ export default function Home() {
       <section className="section services-sec">
         <div className="container">
           <div className="center maxw" style={{ margin: '0 auto 48px' }}>
-            <span className="kicker" style={{ justifyContent: 'center' }}>Six specialised divisions</span>
+            <span className="kicker" style={{ justifyContent: 'center' }}>Services</span>
             <h2>One firm. Everything you need.</h2>
             <p className="lead" style={{ margin: '0 auto' }}>From a single build to your entire infrastructure — delivered, maintained and taught by one accountable team.</p>
           </div>

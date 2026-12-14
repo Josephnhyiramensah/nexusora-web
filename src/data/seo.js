@@ -27,7 +27,7 @@ export const pages = [
   {
     path: '/services',
     title: t('IT Services'),
-    description: 'Custom software, cybersecurity, network infrastructure, system administration, data analysis, Excel consultancy, HR consultancy and IT training from Nexusora Technologies.',
+    description: 'Custom and subscription software, network infrastructure, cybersecurity, system administration, Excel consultancy, data analysis, HR consultancy and IT training for organisations, children and adults.',
   },
   {
     path: '/company/about',
