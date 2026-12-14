@@ -23,7 +23,7 @@ export default function Home() {
             </p>
             <div className="hero__actions">
               <Link to="/services" className="btn">Explore our services</Link>
-              <a href={company.booksRegister} className="btn btn--on-dark" target="_blank" rel="noopener noreferrer">Nexusora Books →</a>
+              <Link to="/products" className="btn btn--on-dark">Our products</Link>
             </div>
             <div className="hero__stats">
               {stats.map((s, i) => (
@@ -77,7 +77,7 @@ export default function Home() {
               <article key={p.slug} className={`prodcard ${i === 0 ? 'prodcard--feature' : ''}`}>
                 <div className="prodcard__tagrow">
                   <span className="prodcard__tag">{p.tag}</span>
-                  {p.live && <span className="livedot">● Live</span>}
+                  <span className={`status status--sm status--${p.status}`}>{{ live: 'Live', free: 'Free', demo: 'By demo' }[p.status]}</span>
                 </div>
                 <h3>{p.name}</h3>
                 <p className="muted">{p.summary}</p>
@@ -95,22 +95,22 @@ export default function Home() {
       <section className="section spotlight">
         <div className="container spotlight__inner">
           <Reveal className="spotlight__copy">
-            <span className="kicker kicker--light">Flagship SaaS product</span>
+            <span className="kicker kicker--light">Accounting platform</span>
             <h2>{books.name}</h2>
-            <p className="spotlight__lead">{books.summary}</p>
+            <p className="spotlight__lead">{books.lead}</p>
             <ul className="spotlight__feats">
-              {books.features.slice(0, 6).map((f, i) => <li key={i}><Icon name="check" size={16} /> {f}</li>)}
+              {books.groups.flatMap(g => g.items).slice(0, 8).map((f, i) => <li key={i}><Icon name="check" size={16} /> {f}</li>)}
             </ul>
             <div className="hero__actions">
-              <a href={company.booksRegister} className="btn" target="_blank" rel="noopener noreferrer">Get started free →</a>
+              <a href={books.primary.href} className="btn" target="_blank" rel="noopener noreferrer">Start free trial</a>
               <Link to="/products/books" className="btn btn--on-dark">See all features</Link>
             </div>
           </Reveal>
           <Reveal as="aside" className="spotlight__panel" delay={120}>
             <div className="spotlight__badge"><span className="livedot livedot--bright">● Live</span> at nexusorabooks.com</div>
             <div className="spotlight__users">
-              <div className="spotlight__users-title">Who uses Nexusora Books?</div>
-              {books.users.map((u, i) => <div key={i} className="spotlight__user"><Icon name="check" size={14} /> {u}</div>)}
+              <div className="spotlight__users-title">Plans</div>
+              {books.pricing.plans.map((t, i) => <div key={i} className="spotlight__user"><Icon name="check" size={14} /> {t.name}: {t.price} {t.period}</div>)}
             </div>
           </Reveal>
         </div>

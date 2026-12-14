@@ -3,14 +3,12 @@ import PageHeader from '../components/PageHeader.jsx'
 import { Icon } from '../components/Icons.jsx'
 import { services } from '../data/site.js'
 
-// Our own photos and product screens only.
+// Our own photos and product screens only. No stock or AI-generated images.
 const IMG = {
-  'custom-software': { src: '/images/svc-software.jpg', alt: 'Software development' },
-  'cybersecurity': { src: '/images/svc-cyber.jpg', alt: 'Security monitoring' },
+  'custom-software': { src: '/images/nexusora-developer-at-work.jpg', alt: 'Nexusora developer at work' },
   'network': { src: '/images/project-network-rack.jpg', alt: 'Nexusora engineer configuring a network rack' },
   'data-ai': { src: '/images/excel-studio-accounting.webp', alt: 'Financial dashboard built in Nexusora Excel Studio' },
   'excel': { src: '/images/excel-studio-retail.webp', alt: 'Shop and inventory dashboard built in Nexusora Excel Studio' },
-  'hr-consultancy': { src: '/images/svc-hr.jpg', alt: 'Team working session' },
   'sysadmin': { src: '/images/project-computer-lab.jpg', alt: 'Computer lab set up and configured by Nexusora' },
   'it-training': { src: '/images/nexusora-network-lab.jpg', alt: 'Nexusora network lab' },
 }
@@ -23,7 +21,7 @@ export default function Services() {
         <div className="container">
           <div className="svcdetail">
             {services.map((s, i) => (
-              <article key={s.slug} id={s.slug} className="svcblock">
+              <article key={s.slug} id={s.slug} className={`svcblock ${IMG[s.slug] ? '' : 'svcblock--noimg'}`}>
                 <div className="svcblock__head">
                   <span className="svcblock__icon"><Icon name={s.icon} size={24} /></span>
                   <div>
@@ -38,7 +36,7 @@ export default function Services() {
                     {s.bullets.map((b, j) => <li key={j}><Icon name="check" size={15} /> {b}</li>)}
                   </ul>
                 </div>
-                <div className="svcblock__thumb"><img src={IMG[s.slug].src} alt={IMG[s.slug].alt} loading="lazy" /></div>
+                {IMG[s.slug] && <div className="svcblock__thumb"><img src={IMG[s.slug].src} alt={IMG[s.slug].alt} loading="lazy" /></div>}
               </article>
             ))}
           </div>
@@ -46,7 +44,7 @@ export default function Services() {
       </section>
       <section className="cta">
         <div className="container cta__inner">
-          <div><h2>Get a quote for your project.</h2><p>Transparent GHS pricing. Response within one business day.</p></div>
+          <div><h2>Get a quote for your project.</h2><p>Tell us what you need and we will reply with a scope and price.</p></div>
           <div className="cta__actions"><Link to="/contact" className="btn">Request a quote</Link></div>
         </div>
       </section>

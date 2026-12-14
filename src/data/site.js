@@ -1,4 +1,6 @@
 // Central content and navigation model for nexusoratech.com.
+import { products } from './products.js'
+export { products }
 
 export const company = {
   name: 'Nexusora Technologies',
@@ -33,66 +35,6 @@ export const tel = (n) => `tel:${n.replace(/\s/g, '')}`
 export const whatsappLink = (text = '', number = company.lines[0].wa) =>
   `https://wa.me/${number}${text ? `?text=${encodeURIComponent(text)}` : ''}`
 
-export const products = [
-  {
-    slug: 'books',
-    name: 'Nexusora Books',
-    tag: 'Accounting platform',
-    live: true,
-    summary: 'Ghana’s first multi-tenant SaaS accounting platform — built natively for GHS and the Ghanaian business environment. Live now.',
-    points: ['GHS-native accounting', 'Double-entry engine', 'Mobile money & bank tracking', 'Real-time financial reports'],
-    features: [
-      'Multi-tenant architecture — each client database fully isolated',
-      'Chart of Accounts with Ghana-standard codes (1000–6999)',
-      'Double-entry bookkeeping engine with journal entries',
-      'Invoice & bill management with real-time posting status',
-      'MTN MoMo, Vodafone Cash, AirtelTigo & bank payment tracking',
-      'Financial reports — P&L, Balance Sheet, Trial Balance, Cash Flow',
-      'Live cash-flow dashboards with real-time KPI metrics',
-      'AI-powered insights — anomaly detection & smart categorisation (Pro & Enterprise)',
-    ],
-    tiers: [
-      { name: 'Starter', price: 'Free', desc: 'For individuals & micro-businesses', features: ['1 user', '1 company', 'Core accounting modules', 'Basic reports'] },
-      { name: 'Professional', price: 'GHS 150/mo', desc: 'For growing Ghanaian businesses', badge: 'Popular', features: ['5 users', 'AI-powered insights', 'Advanced reports', 'Priority support'] },
-      { name: 'Enterprise', price: 'Custom', desc: 'For large organisations & teams', features: ['Unlimited users', 'API access', 'Custom integrations', 'Dedicated support'] },
-    ],
-    users: ['Koinonia Minerals Investment Ltd (KGR) — founding client', 'Trading & retail businesses', 'Professional service firms', 'Schools & institutions', 'SMEs across Ghana'],
-  },
-  {
-    slug: 'workforce',
-    name: 'Nexusora Workforce',
-    domain: 'https://nexusoraworkforce.com', // registered; shown once the platform is hosted publicly
-    tag: 'HR & payroll platform',
-    summary: 'Multi-tenant HR and payroll for teams that have outgrown spreadsheets — accurate, auditable and built for multi-branch, multi-country organisations.',
-    points: ['Employee profiles & records', 'Payroll runs & payslips', 'Attendance & leave', 'Workforce Intelligence (AI)'],
-    features: [
-      'Rich employee profiles with documents & dependents',
-      'Payroll runs with pay components and payslip delivery',
-      'Attendance, leave and org-structure management',
-      'Customer-managed picklists — adapts to any industry',
-      'Role-based access and multi-tenant isolation',
-      'Workforce Intelligence — AI analytics on your HR data',
-    ],
-  },
-  {
-    slug: 'gold-engine',
-    name: 'Nexus Gold Engine',
-    tag: 'Gold valuation tool',
-    live: true,
-    free: true,
-    visitUrl: 'https://nge.nexusorabooks.com/',
-    summary: 'A fast, transparent gold calculator for traders and refineries — live rates, purity conversion and clean valuations. Free to use, online now.',
-    points: ['Purity conversion', 'Live rate inputs', 'Instant valuation', 'Free to use'],
-    features: [
-      'Karat & purity conversion',
-      'Live rate inputs for accurate pricing',
-      'Instant, transparent valuations',
-      'Clean, shareable results',
-      'Completely free to use today',
-      'Evolving into a full multi-tenant platform',
-    ],
-  },
-]
 
 export const services = [
   { slug: 'custom-software', name: 'Custom Software Development', icon: 'code',

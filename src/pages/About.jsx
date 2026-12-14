@@ -36,7 +36,7 @@ export default function About() {
             </div>
           </div>
           <div className="aboutmedia">
-            <img src="/images/about-team.jpg" alt="The Nexusora team at work" loading="lazy" />
+            <img src="/images/nexusora-network-engineer.jpg" alt="Nexusora engineer installing network equipment" loading="lazy" />
           </div>
         </div>
       </section>
