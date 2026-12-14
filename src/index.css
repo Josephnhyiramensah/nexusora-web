@@ -86,10 +86,10 @@ ul { margin: 0; padding: 0; list-style: none; }
   color: var(--navy-600);
 }
 .kicker::before {
-  content: ""; width: 22px; height: 2px; background: var(--gold); border-radius: 2px;
+  content: ""; width: 22px; height: 3px; background: var(--orange); border-radius: 3px;
 }
 .kicker--light { color: var(--gold-soft); }
-.kicker--light::before { background: var(--gold); }
+.kicker--light::before { background: var(--orange); }
 
 /* ---------- buttons ---------- */
 .btn {

@@ -165,12 +165,6 @@ export const stats = [
   { value: '3', label: 'Live software platforms' },
 ]
 
-export const clients = [
-  { title: 'Koinonia Minerals (KGR)', tag: 'Gold buying & refinery systems', img: '/images/work-1.jpg' },
-  { title: 'Shopalot Ghana', tag: 'Software & network engineering', img: '/images/work-2.jpg', url: 'https://shopalotgh.com' },
-  { title: 'Network Infrastructure', tag: 'LAN/WAN & server rooms — Kumasi', img: '/images/svc-network.jpg' },
-]
-
 export const leaders = [
   {
     name: 'Joseph Nhyira Mensah',

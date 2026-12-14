@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { products, services, stats, clients, company } from '../data/site.js'
+import { products, services, stats, company } from '../data/site.js'
 import { Icon } from '../components/Icons.jsx'
 import Backdrop from '../components/Backdrop.jsx'
 import Reveal from '../components/Reveal.jsx'
@@ -160,27 +160,6 @@ export default function Home() {
               <p className="muted">Tell us the problem — we’ll scope the right mix of software and support.</p>
               <Link to="/contact" className="btn btn--navy">Talk to us</Link>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- CLIENTS ---------- */}
-      <section className="section--tight clients">
-        <div className="container">
-          <div className="center" style={{ marginBottom: 28 }}>
-            <span className="kicker" style={{ justifyContent: 'center' }}>Selected work</span>
-            <h2 style={{ fontSize: '1.7rem' }}>Trusted across Africa</h2>
-          </div>
-          <div className="clientgrid">
-            {clients.map((c, i) => (
-              <Reveal key={i} className="clientcard" delay={i * 90}>
-                <div className="clientcard__photo"><img src={c.img} alt={c.title} loading="lazy" /></div>
-                <div className="clientcard__body">
-                  <div className="clientcard__title">{c.title}</div>
-                  <div className="clientcard__tag">{c.tag}</div>
-                </div>
-              </Reveal>
-            ))}
           </div>
         </div>
       </section>

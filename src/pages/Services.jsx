@@ -3,15 +3,16 @@ import PageHeader from '../components/PageHeader.jsx'
 import { Icon } from '../components/Icons.jsx'
 import { services } from '../data/site.js'
 
+// Our own photos and product screens only.
 const IMG = {
-  'custom-software': '/images/svc-software.jpg',
-  'cybersecurity': '/images/svc-cyber.jpg',
-  'network': '/images/svc-network.jpg',
-  'data-ai': '/images/svc-data.jpg',
-  'excel': '/images/svc-excel.jpg',
-  'hr-consultancy': '/images/svc-hr.jpg',
-  'sysadmin': '/images/svc-sysadmin.jpg',
-  'it-training': '/images/svc-training.jpg',
+  'custom-software': { src: '/images/svc-software.jpg', alt: 'Software development' },
+  'cybersecurity': { src: '/images/svc-cyber.jpg', alt: 'Security monitoring' },
+  'network': { src: '/images/project-network-rack.jpg', alt: 'Nexusora engineer configuring a network rack' },
+  'data-ai': { src: '/images/excel-studio-accounting.webp', alt: 'Financial dashboard built in Nexusora Excel Studio' },
+  'excel': { src: '/images/excel-studio-retail.webp', alt: 'Shop and inventory dashboard built in Nexusora Excel Studio' },
+  'hr-consultancy': { src: '/images/svc-hr.jpg', alt: 'Team working session' },
+  'sysadmin': { src: '/images/project-computer-lab.jpg', alt: 'Computer lab set up and configured by Nexusora' },
+  'it-training': { src: '/images/nexusora-network-lab.jpg', alt: 'Nexusora network lab' },
 }
 
 export default function Services() {
@@ -37,7 +38,7 @@ export default function Services() {
                     {s.bullets.map((b, j) => <li key={j}><Icon name="check" size={15} /> {b}</li>)}
                   </ul>
                 </div>
-                <div className="svcblock__thumb"><img src={IMG[s.slug]} alt={s.name} loading="lazy" /></div>
+                <div className="svcblock__thumb"><img src={IMG[s.slug].src} alt={IMG[s.slug].alt} loading="lazy" /></div>
               </article>
             ))}
           </div>

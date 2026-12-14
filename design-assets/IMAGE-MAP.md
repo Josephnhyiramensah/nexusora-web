@@ -37,3 +37,18 @@ This note records which ones we're using in the new site and where.
 - `logo.jpg`, `og-cover.jpg`, `pro-center.jpg`
 
 People photos (you and Mike) are still placeholders — waiting on the real headshots.
+
+## December 2026 update
+
+Stock, watermarked and third-party images are no longer used. The site uses our own photos and our own product screens:
+
+| File | What it shows | Used on |
+|---|---|---|
+| `project-network-rack.jpg` | Our engineer configuring a client network rack | Services → Network Infrastructure |
+| `project-computer-lab.jpg` | A computer lab we set up and configured | Services → System Administration |
+| `nexusora-network-lab.jpg` | The Nexusora network lab | Services → IT Training |
+| `excel-studio-retail.webp` | Excel Studio Shop & Inventory app (sample data) | Services → Excel Consultancy |
+| `excel-studio-accounting.webp` | Excel Studio Accounting app (sample data) | Services → Data Analysis & AI Training |
+| `excel-studio-school.webp` | Excel Studio School Management app (sample data) | Excel Studio product page |
+
+Removed: `svc-training.jpg` (Alamy watermark), `svc-excel.jpg` and `svc-data.jpg` (another vendor's product screenshots), `svc-sysadmin.jpg` and `work-3.jpg` (stock), and the AI office renders.
