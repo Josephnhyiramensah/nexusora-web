@@ -4,14 +4,14 @@ import { Icon } from '../components/Icons.jsx'
 import { services } from '../data/site.js'
 
 const IMG = {
-  'custom-software': './images/svc-software.jpg',
-  'cybersecurity': './images/svc-cyber.jpg',
-  'network': './images/svc-network.jpg',
-  'data-ai': './images/svc-data.jpg',
-  'excel': './images/svc-excel.jpg',
-  'hr-consultancy': './images/svc-hr.jpg',
-  'sysadmin': './images/svc-sysadmin.jpg',
-  'it-training': './images/svc-training.jpg',
+  'custom-software': '/images/svc-software.jpg',
+  'cybersecurity': '/images/svc-cyber.jpg',
+  'network': '/images/svc-network.jpg',
+  'data-ai': '/images/svc-data.jpg',
+  'excel': '/images/svc-excel.jpg',
+  'hr-consultancy': '/images/svc-hr.jpg',
+  'sysadmin': '/images/svc-sysadmin.jpg',
+  'it-training': '/images/svc-training.jpg',
 }
 
 export default function Services() {

@@ -1,12 +1,13 @@
 import { useParams, Link } from 'react-router-dom'
 import PageHeader from '../components/PageHeader.jsx'
 import { Icon } from '../components/Icons.jsx'
-import { products, company } from '../data/site.js'
+import { products, company, whatsappLink } from '../data/site.js'
+import NotFound from './NotFound.jsx'
 
 export default function ProductDetail() {
   const { slug } = useParams()
   const p = products.find(x => x.slug === slug)
-  if (!p) return <PageHeader kicker="Products" title="Product not found" lead="That product doesn’t exist yet." />
+  if (!p) return <NotFound />
 
   const isBooks = p.slug === 'books'
 
@@ -25,7 +26,7 @@ export default function ProductDetail() {
           </>}
           {!isBooks && !p.visitUrl && <>
             <Link to="/contact" className="btn">Request a demo</Link>
-            <Link to="/pricing" className="btn btn--on-dark">See pricing</Link>
+            <a href={whatsappLink(`Hello Nexusora, I would like a demo of ${p.name}.`)} className="btn btn--on-dark" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
           </>}
         </div>
       </PageHeader>
@@ -37,8 +38,8 @@ export default function ProductDetail() {
           <h2 style={{ marginBottom: 28 }}>What {p.name} gives you</h2>
           {isBooks && (
             <div className="bookshots" style={{ maxWidth: 420, margin: '0 auto 34px' }}>
-              <img src="./images/books-m1.jpg" alt="Nexusora Books on mobile" loading="lazy" />
-              <img src="./images/books-m2.jpg" alt="Nexusora Books dashboard on mobile" loading="lazy" />
+              <img src="/images/books-m1.jpg" alt="Nexusora Books on mobile" loading="lazy" />
+              <img src="/images/books-m2.jpg" alt="Nexusora Books dashboard on mobile" loading="lazy" />
             </div>
           )}
           <div className="featgrid">

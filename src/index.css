@@ -1,19 +1,20 @@
 /* ============================================================
    Nexusora Technologies — design system
-   Brand: deep navy + signal gold, geometric display (Sora)
+   Brand: logo navy + logo gold, royal blue accent (shared with Workforce)
+   Type: Space Grotesk (headings) + Inter (body)
    ============================================================ */
 
 :root {
-  /* Core palette — Nexusora brand */
-  --ink:        #0f1f3a;   /* navy-dark — deep sections */
-  --navy:       #1A3560;   /* primary brand navy (royal) */
-  --navy-600:   #2d4f87;   /* navy-light */
-  --navy-300:   #6f8ec0;   /* navy tint for lines on dark */
-  --royal:      #2E75B6;   /* tech / royal blue accent */
-  --royal-700:  #255e94;
-  --gold:       #C9A227;   /* brand gold */
-  --gold-600:   #a8851f;
-  --gold-soft:  #e8c04a;
+  /* Brand palette */
+  --ink:        #072447;   /* deepest navy — footer, dark sections */
+  --navy:       #0E396D;   /* logo navy — primary brand colour */
+  --navy-600:   #1B4F8F;   /* lighter navy — hovers, secondary text links */
+  --navy-300:   #7F9CC6;   /* navy tint — lines on dark */
+  --royal:      #3485E9;   /* royal blue — links, icons, focus (Workforce --blue) */
+  --royal-700:  #1F6FD6;
+  --gold:       #D89D0C;   /* logo gold — primary buttons, highlights */
+  --gold-600:   #A87A08;   /* gold for text on light backgrounds */
+  --gold-soft:  #F0BE3E;   /* gold for text on dark backgrounds */
 
   --paper:      #ffffff;
   --surface:    #f5f7fb;   /* light section background */

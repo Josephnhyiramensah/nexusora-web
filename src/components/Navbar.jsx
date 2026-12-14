@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { nav } from '../data/site.js'
+import { nav, company, tel, whatsappLink } from '../data/site.js'
 import { Icon } from './Icons.jsx'
 import Logo from './Logo.jsx'
 
@@ -51,8 +51,8 @@ export default function Navbar() {
         </nav>
 
         <div className="nav__cta">
-          <a href="https://nexusorabooks.com" className="nav__signin">Sign in</a>
-          <Link to="/contact" className="btn btn--navy nav__get">Get started</Link>
+          <a href={tel(company.phone)} className="nav__phone"><Icon name="phone" size={17} /> {company.phoneLocal}</a>
+          <Link to="/contact" className="btn btn--navy nav__get">Request a quote</Link>
         </div>
 
         <button className="nav__burger" aria-label="Menu" aria-expanded={mobile} onClick={() => setMobile(v => !v)}>
@@ -67,7 +67,7 @@ export default function Navbar() {
             <div className="mega__intro">
               <h3>{active.intro.title}</h3>
               <p className="muted">{active.intro.text}</p>
-              <Link to={active.columns[0].links[0].to} className="textlink">
+              <Link to={active.intro.to} className="textlink">
                 Explore {active.label.toLowerCase()} <Icon name="arrow" size={16} className="arw" />
               </Link>
             </div>
@@ -111,7 +111,9 @@ export default function Navbar() {
         ))}
         <Link to="/contact" className="drawer__trigger">Contact</Link>
         <div className="drawer__cta">
-          <Link to="/contact" className="btn btn--navy" style={{ width: '100%' }}>Get started</Link>
+          <a href={tel(company.phone)} className="btn btn--navy"><Icon name="phone" size={17} /> Call {company.phoneLocal}</a>
+          <a href={whatsappLink()} className="btn btn--ghost" target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={17} /> WhatsApp</a>
+          <Link to="/contact" className="btn">Request a quote</Link>
         </div>
       </div>
       {mobile && <div className="drawer__scrim" onClick={() => setMobile(false)} />}

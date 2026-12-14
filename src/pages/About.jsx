@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import PageHeader from '../components/PageHeader.jsx'
 import { Icon } from '../components/Icons.jsx'
-import KeyJLogo from '../components/KeyJLogo.jsx'
 
 const VALUES = [
   { icon: 'spark', t: 'Excellence', d: 'World-class quality in every project, training session and consultation we take on.' },
@@ -37,7 +36,7 @@ export default function About() {
             </div>
           </div>
           <div className="aboutmedia">
-            <img src="./images/about-team.jpg" alt="The Nexusora team at work" loading="lazy" />
+            <img src="/images/about-team.jpg" alt="The Nexusora team at work" loading="lazy" />
           </div>
         </div>
       </section>
@@ -57,7 +56,7 @@ export default function About() {
       </section>
 
       {/* Values / objectives */}
-      <section className="section why" id="objectives">
+      <section className="section why" id="values">
         <div className="container">
           <div className="center maxw" style={{ margin: '0 auto 44px' }}>
             <span className="kicker" style={{ justifyContent: 'center' }}>What we stand for</span>

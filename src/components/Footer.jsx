@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
-import { company, products, services } from '../data/site.js'
+import { company, products, services, tel, whatsappLink } from '../data/site.js'
 import { Icon } from './Icons.jsx'
-import KeyJLogo from './KeyJLogo.jsx'
+import Logo from './Logo.jsx'
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -10,19 +10,22 @@ export default function Footer() {
       <div className="container">
         <div className="footer__top">
           <div className="footer__brand">
-            <div className="footer__mark"><KeyJLogo size={44} /></div>
-            <div className="footer__word">NEXUSORA <span>TECHNOLOGIES</span></div>
+            <Logo light />
             <p className="footer__blurb">{company.blurb}</p>
+            <a href={tel(company.phone)} className="footer__contact"><Icon name="phone" size={18} /> {company.phoneLocal}</a>
+            <a href={whatsappLink()} className="footer__contact" target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={18} /> WhatsApp {company.phoneLocal}</a>
+            <a href={tel(company.phone2)} className="footer__contact"><Icon name="phone" size={18} /> {company.phone2Local}</a>
             <a href={`mailto:${company.email}`} className="footer__contact"><Icon name="mail" size={18} /> {company.email}</a>
-            <a href={`tel:${company.phone.replace(/\s/g,'')}`} className="footer__contact"><Icon name="phone" size={18} /> {company.phone}</a>
-            <a href={`tel:${company.phone2.replace(/\s/g,'')}`} className="footer__contact"><Icon name="phone" size={18} /> {company.phone2}</a>
           </div>
 
           <div className="footer__cols">
-            <FCol title="Products" links={products.map(p => ({ label: p.name, to: `/products/${p.slug}` })).concat([{ label: 'All products', to: '/products' }, { label: 'Pricing', to: '/pricing' }])} />
-            <FCol title="Services" links={services.slice(0,5).map(s => ({ label: s.name, to: `/services#${s.slug}` }))} />
-            <FCol title="Company" links={[{label:'About us',to:'/company/about'},{label:'Leadership',to:'/company/leadership'},{label:'Partners',to:'/company/partners'},{label:'Newsroom',to:'/company/news'},{label:'Careers',to:'/company/careers'}]} />
-            <FCol title="Resources" links={[{label:'Blog',to:'/resources/blog'},{label:'Case studies',to:'/resources/case-studies'},{label:'Documentation',to:'/resources/docs'},{label:'Help centre',to:'/resources/support'}]} />
+            <FCol title="Products" links={products.map(p => ({ label: p.name, to: `/products/${p.slug}` })).concat([{ label: 'All products', to: '/products' }])} />
+            <FCol title="Services" links={services.map(s => ({ label: s.name, to: `/services#${s.slug}` }))} />
+            <FCol title="Company" links={[
+              { label: 'About us', to: '/company/about' },
+              { label: 'Leadership', to: '/company/leadership' },
+              { label: 'Contact us', to: '/contact' },
+            ]} />
           </div>
         </div>
 
@@ -37,10 +40,12 @@ export default function Footer() {
               </div>
             </div>
           ))}
-          <div className="footer__office footer__office--cta">
+          <div className="footer__office">
+            <Icon name="clock" size={18} />
             <div>
-              <div className="footer__office-tag">Let’s build</div>
-              <Link to="/contact" className="textlink" style={{ color: 'var(--gold-soft)' }}>Start a project <Icon name="arrow" size={16} className="arw" /></Link>
+              <div className="footer__office-tag">Opening hours</div>
+              <div className="footer__office-city">{company.hours.split(',')[0]}</div>
+              <div className="footer__office-area">{company.hours.split(',')[1]?.trim()}</div>
             </div>
           </div>
         </div>

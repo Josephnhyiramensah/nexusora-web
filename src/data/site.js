@@ -1,25 +1,33 @@
-// Central content + navigation model.
-// Real content merged from the live Nexusora site. Images use branded
-// placeholders until final photography is supplied.
+// Central content and navigation model for nexusoratech.com.
 
 export const company = {
   name: 'Nexusora Technologies',
+  legalName: 'Nexusora Technologies',
   tagline: 'Innovation Today, A Smarter Tomorrow',
   meaning: 'The Connected Wisdom of Technology',
   blurb:
-    'A premier multi-service IT firm — building cutting-edge software, training tomorrow’s tech talent, and driving digital transformation for businesses across Africa.',
+    'An IT company based in Kumasi, Ghana. We build and host business software, set up and secure networks and systems, and train organisations and individuals across Africa.',
+  siteUrl: 'https://nexusoratech.com',
   email: 'info@nexusoratech.com',
   email2: 'joseph@nexusoratech.com',
-  phone: '+233 548 211 310',
+  phone: '+233 54 821 1310',
+  phoneLocal: '054 821 1310',
   phone2: '+233 24 301 0495',
+  phone2Local: '024 301 0495',
+  whatsapp: '233548211310',
+  hours: 'Monday to Saturday, 7:00 to 17:30',
   web: 'nexusoratech.com',
   booksUrl: 'https://nexusorabooks.com',
   booksRegister: 'https://nexusorabooks.com/register',
   offices: [
-    { city: 'Kumasi', area: 'Atonsu — Ashanti Region', tag: 'Head Office' },
-    { city: 'Accra', area: 'Taiman — Greater Accra', tag: 'Branch' },
+    { city: 'Kumasi', area: 'Atonsu, Ashanti Region', tag: 'Head office' },
+    { city: 'Accra', area: 'Taiman, Greater Accra Region', tag: 'Branch office' },
   ],
 }
+
+export const tel = (n) => `tel:${n.replace(/\s/g, '')}`
+export const whatsappLink = (text = '') =>
+  `https://wa.me/${company.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`
 
 export const products = [
   {
@@ -111,52 +119,35 @@ export const services = [
 export const nav = [
   {
     label: 'Products', key: 'products',
-    intro: { title: 'Platforms we build and run', text: 'Subscription software that organisations across Ghana rely on every day.' },
+    intro: { to: '/products', title: 'Our platforms', text: 'Business software we build, host and support for organisations across Africa.' },
     columns: [
       { heading: 'Platforms', links: products.map(p => ({ label: p.name, desc: p.tag, to: `/products/${p.slug}` })) },
       { heading: 'Explore', links: [
-        { label: 'All products', desc: 'The full Nexusora suite', to: '/products' },
-        { label: 'Pricing', desc: 'Plans for every size', to: '/pricing' },
-        { label: 'Request a demo', desc: 'See it on your data', to: '/contact' },
+        { label: 'All products', desc: 'Compare our platforms', to: '/products' },
+        { label: 'Request a demo', desc: 'See a product on your own data', to: '/contact' },
       ] },
     ],
   },
   {
     label: 'Services', key: 'services',
-    intro: { title: 'Services & solutions', text: 'From a single system to your whole IT backbone — delivered and maintained.' },
+    intro: { to: '/services', title: 'Services', text: 'From a single system to your whole IT operation, delivered and maintained by one accountable team.' },
     columns: [
-      { heading: 'Build & secure', links: services.slice(0, 4).map(s => ({ label: s.name, to: `/services#${s.slug}` })) },
-      { heading: 'Advise & operate', links: services.slice(4).map(s => ({ label: s.name, to: `/services#${s.slug}` })) },
+      { heading: 'Build and secure', links: services.slice(0, 4).map(s => ({ label: s.name, to: `/services#${s.slug}` })) },
+      { heading: 'Advise, operate and train', links: services.slice(4).map(s => ({ label: s.name, to: `/services#${s.slug}` })) },
     ],
   },
   {
     label: 'Company', key: 'company',
-    intro: { title: 'About Nexusora', text: 'Who we are, what we stand for, and the people behind the work.' },
+    intro: { to: '/company/about', title: 'About Nexusora', text: 'Who we are, what we stand for and the people who lead the company.' },
     columns: [
-      { heading: 'Who we are', links: [
+      { heading: 'Company', links: [
         { label: 'About us', to: '/company/about' },
-        { label: 'Our objectives', to: '/company/about#objectives' },
+        { label: 'Our values', to: '/company/about#values' },
         { label: 'Leadership', to: '/company/leadership' },
       ] },
-      { heading: 'Beyond the work', links: [
-        { label: 'Partners', to: '/company/partners' },
-        { label: 'Newsroom', to: '/company/news' },
-        { label: 'Careers', to: '/company/careers' },
-      ] },
-    ],
-  },
-  {
-    label: 'Resources', key: 'resources',
-    intro: { title: 'Resources', text: 'Guides, stories and documentation to help you get more from technology.' },
-    columns: [
-      { heading: 'Learn', links: [
-        { label: 'Blog', to: '/resources/blog' },
-        { label: 'Case studies', to: '/resources/case-studies' },
-        { label: 'Documentation', to: '/resources/docs' },
-      ] },
-      { heading: 'Support', links: [
-        { label: 'Help centre', to: '/resources/support' },
+      { heading: 'Get in touch', links: [
         { label: 'Contact us', to: '/contact' },
+        { label: 'Request a quote', to: '/contact' },
       ] },
     ],
   },
@@ -170,9 +161,9 @@ export const stats = [
 ]
 
 export const clients = [
-  { title: 'Koinonia Minerals (KGR)', tag: 'Gold buying & refinery systems', img: './images/work-1.jpg' },
-  { title: 'Shopalot Ghana', tag: 'Software & network engineering', img: './images/work-2.jpg', url: 'https://shopalotgh.com' },
-  { title: 'Network Infrastructure', tag: 'LAN/WAN & server rooms — Kumasi', img: './images/svc-network.jpg' },
+  { title: 'Koinonia Minerals (KGR)', tag: 'Gold buying & refinery systems', img: '/images/work-1.jpg' },
+  { title: 'Shopalot Ghana', tag: 'Software & network engineering', img: '/images/work-2.jpg', url: 'https://shopalotgh.com' },
+  { title: 'Network Infrastructure', tag: 'LAN/WAN & server rooms — Kumasi', img: '/images/svc-network.jpg' },
 ]
 
 export const leaders = [
