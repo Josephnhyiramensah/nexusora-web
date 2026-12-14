@@ -1,85 +1,83 @@
 import { Link } from 'react-router-dom'
 import PageHeader from '../components/PageHeader.jsx'
+import Reveal from '../components/Reveal.jsx'
 import { Icon } from '../components/Icons.jsx'
+import { products, services } from '../data/site.js'
 
 const VALUES = [
-  { icon: 'spark', t: 'Excellence', d: 'World-class quality in every project, training session and consultation we take on.' },
-  { icon: 'shield', t: 'Integrity', d: 'Transparent pricing, honest communication and full accountability for every commitment.' },
-  { icon: 'rocket', t: 'Innovation', d: 'Continuously evolving with technology — from AI to modern cloud and beyond.' },
-  { icon: 'cap', t: 'Empowerment', d: 'Training the next generation of African tech talent is central to everything we do.' },
-  { icon: 'people', t: 'Partnership', d: 'We invest in long-term relationships — our very first client got free software access.' },
-  { icon: 'grid', t: 'Impact', d: 'Every solution creates measurable, lasting value for businesses and communities.' },
+  { icon: 'spark', t: 'Quality', d: 'Work that is tested, documented and finished properly, whether it is a network, a system or a training programme.' },
+  { icon: 'shield', t: 'Integrity', d: 'Clear prices, honest advice and full accountability for what we commit to.' },
+  { icon: 'rocket', t: 'Innovation', d: 'We keep learning and apply modern tools, including AI, where they genuinely help our clients.' },
+  { icon: 'cap', t: 'Empowerment', d: 'We train people as well as serve them, so organisations can run their own technology with confidence.' },
+  { icon: 'people', t: 'Partnership', d: 'We stay with clients after delivery, with support and maintenance that keeps systems running.' },
+  { icon: 'grid', t: 'Impact', d: 'Every project should save time, reduce risk or help a business grow, and we measure ourselves by that.' },
 ]
 
 export default function About() {
   return (
     <>
       <PageHeader
-        kicker="Our story"
-        title="The connected wisdom of technology."
-        lead="Nexusora Technologies delivers end-to-end digital solutions — built in Kumasi, Ghana, and serving businesses across Africa."
+        kicker="About us"
+        title="The connected wisdom of technology"
+        lead="Nexusora Technologies is an IT company founded in Kumasi, Ghana, in 2025. We build and host software, set up and secure networks and systems, advise on data and people, and train organisations and individuals across Africa."
       />
 
-      {/* Who we are + image */}
       <section className="section">
         <div className="container two-col two-col--wide">
-          <div>
+          <Reveal>
             <span className="kicker">Who we are</span>
-            <h2>One partner, end to end</h2>
-            <p>Nexusora Technologies is a premier IT firm — rooted in Ghana, serving clients across Africa — offering everything from custom software development and Python/Django web apps to network infrastructure, data analytics, cybersecurity, IT training and business consulting.</p>
-            <p>The name <strong>Nexusora</strong> joins the Latin <em>Nexus</em> — connection, bond, link — with <em>Ora</em> — wisdom, voice, knowledge. Together: <strong>“The Connected Wisdom of Technology.”</strong></p>
-            <p className="muted">We serve individuals, startups, SMEs, schools, hospitals, government institutions and large enterprises — from a simple website to a full multi-tenant SaaS platform.</p>
+            <h2>One team for the whole of your IT</h2>
+            <p>We started in Kumasi with a simple idea: a business should be able to get its software, network, security and training from one team that knows how everything fits together, and that stays accountable after the work is delivered.</p>
+            <p>Today we run our own platforms, including <Link to="/products/books">Nexusora Books</Link> and <Link to="/products/excel-studio">Nexusora Excel Studio</Link>, build systems and websites for clients in gold refining, construction, trading and retail, install and maintain networks, and train staff teams, schools, children and adults.</p>
+            <p>The name <strong>Nexusora</strong> joins the Latin <em>nexus</em> (connection, bond) with <em>ora</em> (wisdom, voice). Together they mean <strong>the connected wisdom of technology</strong>.</p>
             <div className="meaning">
               <div className="meaning__part meaning__part--navy"><strong>NEXUS</strong><span>connection · link · bond</span></div>
               <div className="meaning__plus">+</div>
               <div className="meaning__part meaning__part--gold"><strong>ORA</strong><span>wisdom · voice · knowledge</span></div>
             </div>
-          </div>
-          <div className="aboutmedia">
+          </Reveal>
+          <Reveal delay={100} className="aboutmedia">
             <img src="/images/nexusora-network-engineer.jpg" alt="Nexusora engineer installing network equipment" loading="lazy" />
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Mission / Vision */}
       <section className="section--tight">
         <div className="container mvgrid">
           <div className="mvcard mvcard--navy">
             <div className="mvcard__label">Our mission</div>
-            <p>To provide world-class, affordable digital solutions and technology training that empower individuals, businesses and institutions in Ghana and across Africa to thrive in the digital economy.</p>
+            <p>To provide dependable, affordable technology and training that help individuals, businesses and institutions in Ghana and across Africa work better.</p>
           </div>
           <div className="mvcard mvcard--royal">
             <div className="mvcard__label">Our vision</div>
-            <p>To become a leading technology partner for digital transformation and IT capacity building across Africa — connecting every community to next-generation technology.</p>
+            <p>To be a trusted technology partner for organisations across Africa, known for systems that work and people who can run them.</p>
           </div>
         </div>
       </section>
 
-      {/* Values / objectives */}
       <section className="section why" id="values">
         <div className="container">
           <div className="center maxw" style={{ margin: '0 auto 44px' }}>
             <span className="kicker" style={{ justifyContent: 'center' }}>What we stand for</span>
-            <h2>Our core values</h2>
+            <h2>Our values</h2>
           </div>
           <div className="valgrid valgrid--3">
             {VALUES.map((v, i) => (
-              <div key={i} className="valcard">
+              <Reveal key={i} delay={(i % 3) * 60} className="valcard">
                 <span className="valcard__icon"><Icon name={v.icon} size={22} /></span>
                 <h3>{v.t}</h3>
                 <p className="muted">{v.d}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* facts band */}
       <section className="section--tight statband">
         <div className="container statband__inner">
-          {[['2025', 'Founded in Kumasi'], ['6', 'Specialised divisions'], ['2', 'Offices — Kumasi & Accra'], ['Ghana & West Africa', 'Market we serve']].map(([v, l], i) => (
+          {[['2025', 'Founded in Kumasi'], [String(services.length), 'Service lines'], [String(products.length), 'Software platforms'], ['2', 'Offices, Kumasi and Accra']].map(([v, l], i) => (
             <div key={i} className="statband__item">
-              <div className="statband__val mono-num" style={{ fontSize: v.length > 4 ? '1.3rem' : undefined }}>{v}</div>
+              <div className="statband__val mono-num">{v}</div>
               <div className="statband__label">{l}</div>
             </div>
           ))}
@@ -88,8 +86,11 @@ export default function About() {
 
       <section className="cta">
         <div className="container cta__inner">
-          <div><h2>Meet the people behind Nexusora.</h2><p>Get to know the team leading our product, engineering and operations.</p></div>
-          <div className="cta__actions"><Link to="/company/leadership" className="btn">View leadership</Link></div>
+          <div><h2>Meet the people behind Nexusora.</h2><p>The leadership responsible for our products, engineering and operations.</p></div>
+          <div className="cta__actions">
+            <Link to="/company/leadership" className="btn">Leadership</Link>
+            <Link to="/clients" className="btn btn--on-dark">Our clients</Link>
+          </div>
         </div>
       </section>
     </>

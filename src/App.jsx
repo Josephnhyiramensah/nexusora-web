@@ -10,6 +10,7 @@ import Services from './pages/Services.jsx'
 import ProductsIndex from './pages/ProductsIndex.jsx'
 import ProductDetail from './pages/ProductDetail.jsx'
 import Contact from './pages/Contact.jsx'
+import Clients from './pages/Clients.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 function ScrollToTop() {
@@ -39,6 +40,7 @@ export default function App() {
           <Route path="/services" element={<Services />} />
           <Route path="/company/about" element={<About />} />
           <Route path="/company/leadership" element={<Leadership />} />
+          <Route path="/clients" element={<Clients />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

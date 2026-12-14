@@ -30,6 +30,7 @@ export default function Footer() {
             <FCol title="Company" links={[
               { label: 'About us', to: '/company/about' },
               { label: 'Leadership', to: '/company/leadership' },
+              { label: 'Clients', to: '/clients' },
               { label: 'Contact us', to: '/contact' },
             ]} />
           </div>

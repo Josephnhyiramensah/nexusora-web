@@ -1,41 +1,38 @@
+import { Link } from 'react-router-dom'
 import PageHeader from '../components/PageHeader.jsx'
+import Reveal from '../components/Reveal.jsx'
 import { Icon } from '../components/Icons.jsx'
 import { leaders } from '../data/site.js'
 
 export default function Leadership() {
-  const initials = (n) => n.replace('-', ' ').split(' ').slice(0, 2).map(w => w[0]).join('')
   return (
     <>
       <PageHeader
         kicker="Company"
         title="Leadership"
-        lead="The people accountable for Nexusora’s products, engineering, operations and the clients we serve."
+        lead="The people responsible for Nexusora’s products, engineering, operations and the clients we serve."
       />
       <section className="section">
-        <div className="container leadstack">
+        <div className="container leadgrid2">
           {leaders.map((l, i) => (
-            <article key={i} className={`leadprofile ${i % 2 ? 'leadprofile--alt' : ''}`}>
-              <div className="leadprofile__media">
-                {l.photo
-                  ? <img src={l.photo} alt={l.name} />
-                  : <div className="leadprofile__ph" aria-hidden="true">{initials(l.name)}</div>}
-              </div>
-              <div className="leadprofile__body">
-                <h2>{l.name}</h2>
-                <div className="leadprofile__role">{l.role}</div>
-                <p>{l.bio}</p>
-                {l.bio2 && <p className="muted">{l.bio2}</p>}
-                {l.expertise && (
-                  <>
-                    <div className="leadprofile__exp-title">Areas of expertise</div>
-                    <ul className="leadprofile__exp">
-                      {l.expertise.map((e, j) => <li key={j}><Icon name="check" size={15} /> {e}</li>)}
-                    </ul>
-                  </>
-                )}
-              </div>
-            </article>
+            <Reveal key={i} delay={i * 80} as="article" className={`leadcard2 ${l.photo ? 'leadcard2--photo' : ''}`}>
+              {l.photo && <img className="leadcard2__photo" src={l.photo} alt={l.name} />}
+              <div className="leadcard2__role">{l.role}</div>
+              <h2>{l.name}</h2>
+              <p>{l.bio}</p>
+              {l.bio2 && <p className="muted">{l.bio2}</p>}
+              <div className="leadcard2__exp-title">Areas of expertise</div>
+              <ul className="leadcard2__exp">
+                {l.expertise.map((e, j) => <li key={j}><Icon name="check" size={15} /> {e}</li>)}
+              </ul>
+            </Reveal>
           ))}
+        </div>
+      </section>
+      <section className="cta">
+        <div className="container cta__inner">
+          <div><h2>Talk to our team.</h2><p>Call, WhatsApp or send us a message and the right person will get back to you.</p></div>
+          <div className="cta__actions"><Link to="/contact" className="btn">Contact us</Link></div>
         </div>
       </section>
     </>

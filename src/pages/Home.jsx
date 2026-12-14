@@ -1,12 +1,21 @@
 import { Link } from 'react-router-dom'
-import { products, services, stats, company } from '../data/site.js'
-import { Icon } from '../components/Icons.jsx'
 import Backdrop from '../components/Backdrop.jsx'
 import Reveal from '../components/Reveal.jsx'
+import { Icon } from '../components/Icons.jsx'
+import { products, services, stats, whatsappLink } from '../data/site.js'
+import { clients } from '../data/clients.js'
+
+const STATUS = { live: ['Live', 'status--live'], free: ['Free', 'status--free'], demo: ['By demo', 'status--demo'] }
+
+const REASONS = [
+  { icon: 'people', t: 'One accountable team', d: 'Software, networks, security and training from the same people, so nothing falls between suppliers.' },
+  { icon: 'shield', t: 'Security by default', d: 'Access control, encrypted connections, backups and audit trails are part of what we build, not extras.' },
+  { icon: 'phone', t: 'Easy to reach', d: 'Call or WhatsApp the people who built your system. Offices in Kumasi and Accra.' },
+  { icon: 'doc', t: 'Documented and handed over', d: 'Every project ends with documentation, training and a clear support agreement.' },
+]
 
 export default function Home() {
-  const books = products.find(p => p.slug === 'books')
-  const nge = products.find(p => p.slug === 'gold-engine')
+  const featured = clients.filter(c => c.image).slice(0, 3)
   return (
     <>
       {/* ---------- HERO ---------- */}
@@ -15,14 +24,11 @@ export default function Home() {
         <div className="hero__grid" aria-hidden="true" />
         <div className="container hero__inner">
           <div className="hero__copy">
-            <span className="kicker kicker--light">Kumasi, Ghana · Est. 2025</span>
+            <span className="kicker kicker--light">Kumasi · Accra · Est. 2025</span>
             <h1>Where knowledge<br /><span className="hero__accent">meets technology.</span></h1>
-            <p className="hero__lead">
-              A premier multi-service IT firm — building cutting-edge software,
-              training tomorrow’s tech talent, and driving digital transformation for businesses across Africa.
-            </p>
+            <p className="hero__lead">We build and host business software, set up and secure networks and systems, and train organisations and individuals across Africa.</p>
             <div className="hero__actions">
-              <Link to="/services" className="btn">Explore our services</Link>
+              <Link to="/services" className="btn">Our services</Link>
               <Link to="/products" className="btn btn--on-dark">Our products</Link>
             </div>
             <div className="hero__stats">
@@ -49,117 +55,113 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- CAPABILITY STRIP ---------- */}
+      {/* ---------- STRIP ---------- */}
       <section className="section--tight strip">
         <div className="container strip__inner">
-          <span className="strip__label">One firm, the whole stack</span>
+          <span className="strip__label">One team, the whole stack</span>
           <ul className="strip__items">
-            <li>Custom software</li><li>Cybersecurity</li><li>Networks</li>
-            <li>Data &amp; AI</li><li>IT training</li><li>Consulting</li>
+            <li>Software</li><li>Networks</li><li>Cybersecurity</li><li>Data and Excel</li><li>HR consultancy</li><li>IT training</li>
           </ul>
-        </div>
-      </section>
-
-      {/* ---------- PRODUCTS ---------- */}
-      <section className="section" id="products">
-        <div className="container">
-          <div className="eyrow" style={{ marginBottom: 40 }}>
-            <div>
-              <span className="kicker">Platforms</span>
-              <h2>Software your organisation runs on</h2>
-            </div>
-            <p className="lead" style={{ marginBottom: 0 }}>
-              Subscription platforms built, hosted and supported by Nexusora — ready to use, priced to grow with you.
-            </p>
-          </div>
-          <div className="prodgrid">
-            {products.map((p, i) => (
-              <article key={p.slug} className={`prodcard ${i === 0 ? 'prodcard--feature' : ''}`}>
-                <div className="prodcard__tagrow">
-                  <span className="prodcard__tag">{p.tag}</span>
-                  <span className={`status status--sm status--${p.status}`}>{{ live: 'Live', free: 'Free', demo: 'By demo' }[p.status]}</span>
-                </div>
-                <h3>{p.name}</h3>
-                <p className="muted">{p.summary}</p>
-                <ul className="prodcard__points">
-                  {p.points.map((pt, j) => <li key={j}><Icon name="check" size={16} /> {pt}</li>)}
-                </ul>
-                <Link to={`/products/${p.slug}`} className="textlink">Learn more <Icon name="arrow" size={16} className="arw" /></Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- BOOKS SPOTLIGHT ---------- */}
-      <section className="section spotlight">
-        <div className="container spotlight__inner">
-          <Reveal className="spotlight__copy">
-            <span className="kicker kicker--light">Accounting platform</span>
-            <h2>{books.name}</h2>
-            <p className="spotlight__lead">{books.lead}</p>
-            <ul className="spotlight__feats">
-              {books.groups.flatMap(g => g.items).slice(0, 8).map((f, i) => <li key={i}><Icon name="check" size={16} /> {f}</li>)}
-            </ul>
-            <div className="hero__actions">
-              <a href={books.primary.href} className="btn" target="_blank" rel="noopener noreferrer">Start free trial</a>
-              <Link to="/products/books" className="btn btn--on-dark">See all features</Link>
-            </div>
-          </Reveal>
-          <Reveal as="aside" className="spotlight__panel" delay={120}>
-            <div className="spotlight__badge"><span className="livedot livedot--bright">● Live</span> at nexusorabooks.com</div>
-            <div className="spotlight__users">
-              <div className="spotlight__users-title">Plans</div>
-              {books.pricing.plans.map((t, i) => <div key={i} className="spotlight__user"><Icon name="check" size={14} /> {t.name}: {t.price} {t.period}</div>)}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ---------- NEXUS GOLD ENGINE ---------- */}
-      <section className="section--tight nge">
-        <div className="container nge__inner">
-          <Reveal>
-            <div className="nge__tag"><span className="nge__free">Free tool</span> <span className="livedot livedot--bright">● Live</span></div>
-            <h2>{nge.name}</h2>
-            <p>{nge.summary}</p>
-            <ul className="nge__feats">
-              {nge.points.map((pt, i) => <li key={i}><Icon name="check" size={15} /> {pt}</li>)}
-            </ul>
-            <div className="hero__actions">
-              <a href={nge.visitUrl} className="btn" target="_blank" rel="noopener noreferrer">Open the calculator →</a>
-              <Link to="/products/gold-engine" className="btn btn--on-dark">Learn more</Link>
-            </div>
-          </Reveal>
-          <Reveal delay={120} className="nge__emblem">
-            <div className="nge__coin"><Icon name="spark" size={40} /></div>
-            <div className="nge__url">nge.nexusorabooks.com</div>
-          </Reveal>
         </div>
       </section>
 
       {/* ---------- SERVICES ---------- */}
       <section className="section services-sec">
         <div className="container">
-          <div className="center maxw" style={{ margin: '0 auto 48px' }}>
-            <span className="kicker" style={{ justifyContent: 'center' }}>Services</span>
-            <h2>One firm. Everything you need.</h2>
-            <p className="lead" style={{ margin: '0 auto' }}>From a single build to your entire infrastructure — delivered, maintained and taught by one accountable team.</p>
+          <div className="eyrow">
+            <div>
+              <span className="kicker">Services</span>
+              <h2>What we do for organisations</h2>
+            </div>
+            <Link to="/services" className="textlink">All services <Icon name="arrow" size={16} className="arw" /></Link>
           </div>
           <div className="svcgrid">
-            {services.map(s => (
-              <Link key={s.slug} to={`/services#${s.slug}`} className="svccard">
-                <span className="svccard__icon"><Icon name={s.icon} size={22} /></span>
-                <h3>{s.name}</h3>
-                <p className="muted">{s.summary}</p>
-                <span className="svccard__more">Details <Icon name="arrow" size={15} className="arw" /></span>
-              </Link>
+            {services.map((s, i) => (
+              <Reveal key={s.slug} delay={(i % 3) * 60}>
+                <Link to={`/services#${s.slug}`} className="svccard">
+                  <span className="svccard__icon"><Icon name={s.icon} size={22} /></span>
+                  <h3>{s.name}</h3>
+                  <p className="muted">{s.summary}</p>
+                </Link>
+              </Reveal>
             ))}
-            <div className="svccard svccard--cta">
-              <h3>Not sure where to start?</h3>
-              <p className="muted">Tell us the problem — we’ll scope the right mix of software and support.</p>
-              <Link to="/contact" className="btn btn--navy">Talk to us</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- PRODUCTS ---------- */}
+      <section className="section">
+        <div className="container">
+          <div className="eyrow">
+            <div>
+              <span className="kicker">Products</span>
+              <h2>Platforms we build, host and support</h2>
             </div>
+            <Link to="/products" className="textlink">All products <Icon name="arrow" size={16} className="arw" /></Link>
+          </div>
+          <div className="prodgrid">
+            {products.map((p, i) => (
+              <Reveal key={p.slug} delay={i * 60} as="article" className="prodcard">
+                <div className="prodcard__tagrow">
+                  <span className="prodcard__tag">{p.tag}</span>
+                  <span className={`status status--sm ${STATUS[p.status][1]}`}>{STATUS[p.status][0]}</span>
+                </div>
+                <h3>{p.name}</h3>
+                <p className="muted">{p.summary}</p>
+                <ul className="prodcard__points">
+                  {p.points.map((pt, j) => <li key={j}><Icon name="check" size={15} /> {pt}</li>)}
+                </ul>
+                <Link to={`/products/${p.slug}`} className="textlink">View {p.name.replace('Nexusora ', '').replace('Nexus ', '')} <Icon name="arrow" size={16} className="arw" /></Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- CLIENTS ---------- */}
+      <section className="section services-sec">
+        <div className="container">
+          <div className="eyrow">
+            <div>
+              <span className="kicker">Clients</span>
+              <h2>Work we have delivered</h2>
+            </div>
+            <Link to="/clients" className="textlink">All clients <Icon name="arrow" size={16} className="arw" /></Link>
+          </div>
+          <div className="clientgrid">
+            {featured.map((c, i) => (
+              <Reveal key={c.slug} delay={i * 70} as="article" className="clientcard2">
+                <Link to={`/clients#${c.slug}`} className="clientcard2__shot"><img src={c.image.src} alt={c.image.alt} loading="lazy" /></Link>
+                <div className="clientcard2__body">
+                  <span className="clientrow__type">{c.type}</span>
+                  <h3>{c.name}</h3>
+                  <div className="clientcard2__work">{c.work}</div>
+                  <p className="muted">{c.sector}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <div className="clientnames">
+            {clients.map(c => <span key={c.slug}>{c.name}</span>)}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- WHY ---------- */}
+      <section className="section">
+        <div className="container">
+          <div className="center maxw" style={{ margin: '0 auto 40px' }}>
+            <span className="kicker" style={{ justifyContent: 'center' }}>Why Nexusora</span>
+            <h2>How we work with you</h2>
+          </div>
+          <div className="valgrid valgrid--4">
+            {REASONS.map((r, i) => (
+              <Reveal key={i} delay={i * 60} className="valcard">
+                <span className="valcard__icon"><Icon name={r.icon} size={22} /></span>
+                <h3>{r.t}</h3>
+                <p className="muted">{r.d}</p>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
@@ -168,12 +170,12 @@ export default function Home() {
       <section className="cta">
         <div className="container cta__inner">
           <div>
-            <h2>Let’s build what’s next for your organisation.</h2>
-            <p>Transparent GHS pricing. We respond within one business day.</p>
+            <h2>Let us build it with you.</h2>
+            <p>Tell us what your business needs. We reply with a written scope, timeline and price.</p>
           </div>
           <div className="cta__actions">
             <Link to="/contact" className="btn">Request a quote</Link>
-            <a href={`mailto:${company.email}`} className="btn btn--on-dark">{company.email}</a>
+            <a href={whatsappLink('Hello Nexusora, I would like to discuss a project.')} className="btn btn--on-dark" target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={17} /> WhatsApp</a>
           </div>
         </div>
       </section>

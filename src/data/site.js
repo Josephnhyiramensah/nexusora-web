@@ -60,12 +60,13 @@ export const nav = [
   },
   {
     label: 'Company', key: 'company',
-    intro: { to: '/company/about', title: 'About Nexusora', text: 'Who we are, what we stand for and the people who lead the company.' },
+    intro: { to: '/company/about', title: 'About Nexusora', text: 'Who we are, what we stand for, the people who lead the company and the work we have delivered.' },
     columns: [
       { heading: 'Company', links: [
         { label: 'About us', to: '/company/about' },
         { label: 'Our values', to: '/company/about#values' },
         { label: 'Leadership', to: '/company/leadership' },
+        { label: 'Clients', to: '/clients' },
       ] },
       { heading: 'Get in touch', links: [
         { label: 'Contact us', to: '/contact' },
@@ -82,21 +83,22 @@ export const stats = [
   { value: '3', label: 'Live software platforms' },
 ]
 
+// Leadership. Photos are added only when real, unedited portraits are supplied.
 export const leaders = [
   {
     name: 'Joseph Nhyira Mensah',
-    role: 'Founder & Chief Technology Officer',
+    role: 'Founder and Chief Technology Officer',
     photo: '',
-    bio: 'A software engineer, technology educator and digital solutions architect based in Kumasi. With hands-on expertise across full-stack development, Python/Django, network infrastructure, data science and cybersecurity, he has delivered solutions for clients in education, health, finance, commerce and government.',
-    bio2: 'As Founder and CTO, he leads a team building high-quality, scalable and affordable products for the African market — and mentors the next generation of Ghanaian tech talent.',
-    expertise: ['Full-Stack (MERN, PERN, Django)', 'Python & Django web apps', 'Mobile (Flutter, React Native)', 'Network infrastructure', 'Data science & ML', 'Cybersecurity', 'SaaS architecture & DevOps'],
+    bio: 'Joseph founded Nexusora Technologies and leads its engineering. He designs and builds the company’s platforms, including Nexusora Books, Nexusora Workforce, Nexusora Excel Studio and Nexus Gold Engine, and the systems we deliver for clients.',
+    bio2: 'His background covers front-end development, IT work in national service, network administration and full-stack engineering, with hands-on experience in cloud hosting and systems architecture.',
+    expertise: ['Full-stack development (React, Node.js, MongoDB)', 'Python and Django', 'Systems architecture', 'Cloud hosting on DigitalOcean', 'Network administration', 'Product design for business software'],
   },
   {
     name: 'Mike William-Mensah',
-    role: 'General Manager · HR Consultant & Psychology Specialist · Board Member',
+    role: 'General Manager',
     photo: '',
-    bio: 'General Manager at Nexusora and a member of the board. An HR consultant and psychology specialist, he leads operations and brings professional people expertise to both the company and its clients.',
-    bio2: 'His work anchors Nexusora’s HR Consultancy & Psychology Support service — helping organisations build healthy structures, hire well and look after their people.',
-    expertise: ['Operations & management', 'HR strategy & structure', 'Psychology & wellbeing', 'People & talent advisory'],
+    bio: 'Mike is the General Manager of Nexusora Technologies and a member of its board. He oversees the company’s operations and client relationships.',
+    bio2: 'An HR consultant and psychology specialist, he leads our HR Consultancy and Psychology Support service, helping organisations build sound structures, recruit well and look after their people.',
+    expertise: ['Operations and management', 'HR strategy and organisation structure', 'Workplace psychology and staff wellbeing', 'Recruitment and talent advisory'],
   },
 ]

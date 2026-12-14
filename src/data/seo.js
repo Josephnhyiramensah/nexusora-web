@@ -32,12 +32,17 @@ export const pages = [
   {
     path: '/company/about',
     title: t('About Us'),
-    description: 'Nexusora Technologies is an IT company founded in Kumasi, Ghana, serving businesses, schools and institutions across Africa.',
+    description: 'Nexusora Technologies is an IT company founded in Kumasi, Ghana, in 2025, with offices in Kumasi and Accra, serving organisations and individuals across Africa.',
   },
   {
     path: '/company/leadership',
     title: t('Leadership'),
-    description: 'The leadership team responsible for Nexusora Technologies’ products, engineering and operations.',
+    description: 'The leadership of Nexusora Technologies: the Founder and Chief Technology Officer and the General Manager.',
+  },
+  {
+    path: '/clients',
+    title: t('Clients'),
+    description: 'Business software and websites Nexusora Technologies has built for Koinonia Gold Refinery, Essence Kapital, Delorey Trading Enterprise and ShopAlot GH.',
   },
   {
     path: '/contact',

@@ -1,0 +1,52 @@
+// Clients we name publicly, with their permission. Screens show our own work;
+// client figures and personal names are blurred before they go on the site.
+
+export const clients = [
+  {
+    slug: 'kgr',
+    name: 'Koinonia Gold Refinery Ltd',
+    short: 'KGR',
+    sector: 'Gold buying and refining',
+    place: 'Kumasi, with several branches',
+    work: 'KGR Management System',
+    type: 'Business software',
+    summary: 'A management system for a gold buying and refining company with several branches: gold purchases and sales, payments, expenses and receipts, with each branch working in its own space and head office seeing all of them.',
+    points: ['Gold purchases and sales by weight, purity and price', 'Cash, mobile money and bank balances per branch', 'Daily branch closing with a cash count', 'Advances to buyers, repaid in gold', 'Receipts printed on thermal printers, A4 or PDF', 'Installed as a desktop app on staff computers'],
+    image: { src: '/images/client-kgr-system.webp', alt: 'KGR Management System dashboard, with figures hidden' },
+    caption: 'Figures and names hidden for client confidentiality.',
+  },
+  {
+    slug: 'essence-kapital',
+    name: 'Essence Kapital',
+    sector: 'Engineering, construction and aluminium works',
+    place: 'Ghana',
+    work: 'Company website and online shop',
+    type: 'Website',
+    url: 'https://essencekapital.com',
+    urlLabel: 'essencekapital.com',
+    summary: 'The company website for an engineering and aluminium works firm: its services and projects, an online shop for building materials, quote requests, and a project tracker clients use to follow progress on their own job.',
+    points: ['Services and project portfolio', 'Online shop for building materials', 'Project tracking by code, with progress photos', 'Quote requests and WhatsApp contact', 'Customer accounts'],
+    image: { src: '/images/client-essence-kapital.webp', alt: 'Essence Kapital website home page' },
+  },
+  {
+    slug: 'delorey',
+    name: 'Delorey Trading Enterprise',
+    sector: 'Trading',
+    place: 'Ghana',
+    work: 'Delorey Business Management System',
+    type: 'Business software',
+    summary: 'A private business management system for a trading enterprise, used by its staff to run day-to-day operations. Staff accounts are created and managed by the company’s administrator.',
+    points: ['Private system for the company’s staff', 'Accounts managed by the administrator', 'Runs in the browser on any device'],
+    image: { src: '/images/client-delorey-bms.webp', alt: 'Delorey Business Management System sign-in screen' },
+  },
+  {
+    slug: 'shopalot',
+    name: 'ShopAlot GH',
+    sector: 'Online retail',
+    place: 'Ghana',
+    work: 'E-commerce website',
+    type: 'Website',
+    summary: 'An online store for a Ghanaian retailer, where customers browse products and place orders.',
+    points: ['Product catalogue', 'Online ordering'],
+  },
+]
