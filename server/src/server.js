@@ -44,6 +44,12 @@ const PORT = Number(process.env.PORT || 5001)
 // Listen first, connect after: a short database outage must not crash-loop PM2.
 app.listen(PORT, '127.0.0.1', () => console.log(`[api] listening on 127.0.0.1:${PORT}`))
 
-mongoose.connect(process.env.MONGODB_URI || '')
+// If the first connection fails (network, Atlas access list), try again every 30 seconds.
+// After a successful connection, the MongoDB driver reconnects on its own.
+const connectDb = () => mongoose.connect(process.env.MONGODB_URI || '')
   .then(() => console.log('[db] connected'))
-  .catch(err => console.error('[db] connection error:', err.message))
+  .catch(err => {
+    console.error('[db] connection error:', err.message, '(retrying in 30s)')
+    setTimeout(connectDb, 30_000)
+  })
+connectDb()
