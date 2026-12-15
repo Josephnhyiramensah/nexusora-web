@@ -4,6 +4,7 @@ import Reveal from '../components/Reveal.jsx'
 import { Icon } from '../components/Icons.jsx'
 import { products, services, stats, whatsappLink } from '../data/site.js'
 import { clients } from '../data/clients.js'
+import Words from '../components/Words.jsx'
 
 const STATUS = { live: ['Live', 'status--live'], free: ['Free', 'status--free'], demo: ['By demo', 'status--demo'] }
 
@@ -21,11 +22,11 @@ export default function Home() {
       {/* ---------- HERO ---------- */}
       <section className="hero">
         <Backdrop />
-        <div className="hero__grid" aria-hidden="true" />
+        <div className="hero__grid" aria-hidden="true" data-parallax="-0.12" />
         <div className="container hero__inner">
           <div className="hero__copy">
             <span className="kicker kicker--light">Kumasi · Accra · Est. 2025</span>
-            <h1>Where knowledge<br /><span className="hero__accent">meets technology.</span></h1>
+            <h1 aria-label="Where knowledge meets technology."><Words step={70} start={2}>Where knowledge</Words><br /><span className="hero__accent"><Words step={70} start={4}>meets technology.</Words></span></h1>
             <p className="hero__lead">We build and host business software, set up and secure networks and systems, and train organisations and individuals across Africa.</p>
             <div className="hero__actions">
               <Link to="/services" className="btn">Our services</Link>
@@ -40,7 +41,7 @@ export default function Home() {
               ))}
             </div>
           </div>
-          <aside className="hero__panel" aria-hidden="true">
+          <aside className="hero__panel" aria-hidden="true" data-parallax="0.12">
             <div className="orbit">
               <span className="orbit__ring orbit__ring--a" /><span className="orbit__ring orbit__ring--b" />
               <div className="orbit__core"><img src="/brand/nexusora-mark-white.svg" alt="" width="72" height="66" /></div>
@@ -59,9 +60,15 @@ export default function Home() {
       <section className="section--tight strip">
         <div className="container strip__inner">
           <span className="strip__label">One team, the whole stack</span>
-          <ul className="strip__items">
-            <li>Software</li><li>Networks</li><li>Cybersecurity</li><li>Data and Excel</li><li>HR consultancy</li><li>IT training</li>
-          </ul>
+          <div className="marquee">
+            <div className="marquee__track">
+              {[0, 1].map(copy => (
+                <ul key={copy} className="marquee__list" aria-hidden={copy === 1 || undefined}>
+                  {services.map(s => <li key={s.slug}>{s.name}</li>)}
+                </ul>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -71,7 +78,7 @@ export default function Home() {
           <div className="eyrow">
             <div>
               <span className="kicker">Services</span>
-              <h2>What we do for organisations</h2>
+              <Words as="h2">What we do for organisations</Words>
             </div>
             <Link to="/services" className="textlink">All services <Icon name="arrow" size={16} className="arw" /></Link>
           </div>
@@ -95,7 +102,7 @@ export default function Home() {
           <div className="eyrow">
             <div>
               <span className="kicker">Products</span>
-              <h2>Platforms we build, host and support</h2>
+              <Words as="h2">Platforms we build, host and support</Words>
             </div>
             <Link to="/products" className="textlink">All products <Icon name="arrow" size={16} className="arw" /></Link>
           </div>
@@ -124,7 +131,7 @@ export default function Home() {
           <div className="eyrow">
             <div>
               <span className="kicker">Clients</span>
-              <h2>Work we have delivered</h2>
+              <Words as="h2">Work we have delivered</Words>
             </div>
             <Link to="/clients" className="textlink">All clients <Icon name="arrow" size={16} className="arw" /></Link>
           </div>
@@ -152,7 +159,7 @@ export default function Home() {
         <div className="container">
           <div className="center maxw" style={{ margin: '0 auto 40px' }}>
             <span className="kicker" style={{ justifyContent: 'center' }}>Why Nexusora</span>
-            <h2>How we work with you</h2>
+            <Words as="h2">How we work with you</Words>
           </div>
           <div className="valgrid valgrid--4">
             {REASONS.map((r, i) => (
@@ -170,7 +177,7 @@ export default function Home() {
       <section className="cta">
         <div className="container cta__inner">
           <div>
-            <h2>Let us build it with you.</h2>
+            <Words as="h2">Let us build it with you.</Words>
             <p>Tell us what your business needs. We reply with a written scope, timeline and price.</p>
           </div>
           <div className="cta__actions">

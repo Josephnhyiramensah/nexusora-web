@@ -3,6 +3,7 @@ import PageHeader from '../components/PageHeader.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { Icon } from '../components/Icons.jsx'
 import { products, services } from '../data/site.js'
+import Words from '../components/Words.jsx'
 
 const VALUES = [
   { icon: 'spark', t: 'Quality', d: 'Work that is tested, documented and finished properly, whether it is a network, a system or a training programme.' },
@@ -26,7 +27,7 @@ export default function About() {
         <div className="container two-col two-col--wide">
           <Reveal>
             <span className="kicker">Who we are</span>
-            <h2>One team for the whole of your IT</h2>
+            <Words as="h2">One team for the whole of your IT</Words>
             <p>We started in Kumasi with a simple idea: a business should be able to get its software, network, security and training from one team that knows how everything fits together, and that stays accountable after the work is delivered.</p>
             <p>Today we run our own platforms, including <Link to="/products/books">Nexusora Books</Link> and <Link to="/products/excel-studio">Nexusora Excel Studio</Link>, build systems and websites for clients in gold refining, construction, trading and retail, install and maintain networks, and train staff teams, schools, children and adults.</p>
             <p>The name <strong>Nexusora</strong> joins the Latin <em>nexus</em> (connection, bond) with <em>ora</em> (wisdom, voice). Together they mean <strong>the connected wisdom of technology</strong>.</p>
@@ -59,7 +60,7 @@ export default function About() {
         <div className="container">
           <div className="center maxw" style={{ margin: '0 auto 44px' }}>
             <span className="kicker" style={{ justifyContent: 'center' }}>What we stand for</span>
-            <h2>Our values</h2>
+            <Words as="h2">Our values</Words>
           </div>
           <div className="valgrid valgrid--3">
             {VALUES.map((v, i) => (
@@ -86,7 +87,7 @@ export default function About() {
 
       <section className="cta">
         <div className="container cta__inner">
-          <div><h2>Meet the people behind Nexusora.</h2><p>The leadership responsible for our products, engineering and operations.</p></div>
+          <div><Words as="h2">Meet the people behind Nexusora.</Words><p>The leadership responsible for our products, engineering and operations.</p></div>
           <div className="cta__actions">
             <Link to="/company/leadership" className="btn">Leadership</Link>
             <Link to="/clients" className="btn btn--on-dark">Our clients</Link>

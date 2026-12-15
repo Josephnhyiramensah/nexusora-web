@@ -3,6 +3,7 @@ import PageHeader from '../components/PageHeader.jsx'
 import { MailTo } from '../components/EmailLink.jsx'
 import { Icon } from '../components/Icons.jsx'
 import { products, company, tel } from '../data/site.js'
+import Words from '../components/Words.jsx'
 
 export default function NotFound() {
   return (
@@ -11,7 +12,7 @@ export default function NotFound() {
       <section className="section">
         <div className="container notfound">
           <div className="notfound__col">
-            <h2>Where to go next</h2>
+            <Words as="h2">Where to go next</Words>
             <ul className="notfound__links">
               <li><Link to="/">Home <Icon name="arrow" size={16} /></Link></li>
               <li><Link to="/services">Services <Icon name="arrow" size={16} /></Link></li>
@@ -21,7 +22,7 @@ export default function NotFound() {
             </ul>
           </div>
           <div className="notfound__col">
-            <h2>Our platforms</h2>
+            <Words as="h2">Our platforms</Words>
             <ul className="notfound__links">
               {products.map(p => (
                 <li key={p.slug}><Link to={`/products/${p.slug}`}>{p.name} <Icon name="arrow" size={16} /></Link></li>

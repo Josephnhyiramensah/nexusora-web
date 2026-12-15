@@ -3,6 +3,7 @@ import PageHeader from '../components/PageHeader.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { Icon } from '../components/Icons.jsx'
 import { clients } from '../data/clients.js'
+import Words from '../components/Words.jsx'
 
 export default function Clients() {
   return (
@@ -45,7 +46,7 @@ export default function Clients() {
       </section>
       <section className="cta">
         <div className="container cta__inner">
-          <div><h2>Have a project in mind?</h2><p>Tell us what your business needs and we will reply with a scope, timeline and price.</p></div>
+          <div><Words as="h2">Have a project in mind?</Words><p>Tell us what your business needs and we will reply with a scope, timeline and price.</p></div>
           <div className="cta__actions">
             <Link to="/contact" className="btn">Request a quote</Link>
             <Link to="/services" className="btn btn--on-dark">Our services</Link>

@@ -3,6 +3,7 @@ import PageHeader from '../components/PageHeader.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { Icon } from '../components/Icons.jsx'
 import { leaders } from '../data/site.js'
+import Words from '../components/Words.jsx'
 
 export default function Leadership() {
   return (
@@ -18,7 +19,7 @@ export default function Leadership() {
             <Reveal key={i} delay={i * 80} as="article" className={`leadcard2 ${l.photo ? 'leadcard2--photo' : ''}`}>
               {l.photo && <img className="leadcard2__photo" src={l.photo} alt={l.name} />}
               <div className="leadcard2__role">{l.role}</div>
-              <h2>{l.name}</h2>
+              <Words as="h2">{l.name}</Words>
               <p>{l.bio}</p>
               {l.bio2 && <p className="muted">{l.bio2}</p>}
               <div className="leadcard2__exp-title">Areas of expertise</div>
@@ -31,7 +32,7 @@ export default function Leadership() {
       </section>
       <section className="cta">
         <div className="container cta__inner">
-          <div><h2>Talk to our team.</h2><p>Call, WhatsApp or send us a message and the right person will get back to you.</p></div>
+          <div><Words as="h2">Talk to our team.</Words><p>Call, WhatsApp or send us a message and the right person will get back to you.</p></div>
           <div className="cta__actions"><Link to="/contact" className="btn">Contact us</Link></div>
         </div>
       </section>

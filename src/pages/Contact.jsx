@@ -4,6 +4,7 @@ import PageHeader from '../components/PageHeader.jsx'
 import { Icon } from '../components/Icons.jsx'
 import EmailActions from '../components/EmailLink.jsx'
 import { company, whatsappLink } from '../data/site.js'
+import Words from '../components/Words.jsx'
 
 const TOPICS = ['General enquiry', 'Request a quote', 'Product demo', 'IT training', 'Support']
 const PRODUCTS = ['Nexusora Books', 'Nexusora Excel Studio', 'Nexusora Workforce', 'Nexus Gold Engine']
@@ -103,7 +104,7 @@ export default function Contact() {
       <section className="section services-sec">
         <div className="container contactgrid">
           <div className="enq">
-            <h2>Send an enquiry</h2>
+            <Words as="h2">Send an enquiry</Words>
             <p className="muted">We reply by phone, WhatsApp or email. Fields marked * are required.</p>
 
             {state.status === 'sent' ? (

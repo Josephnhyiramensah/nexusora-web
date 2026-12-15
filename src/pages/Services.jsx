@@ -4,6 +4,7 @@ import Reveal from '../components/Reveal.jsx'
 import { Icon } from '../components/Icons.jsx'
 import { services, products, whatsappLink } from '../data/site.js'
 import { process } from '../data/services.js'
+import Words from '../components/Words.jsx'
 
 function ServiceVisual({ s }) {
   if (s.products) {
@@ -74,7 +75,7 @@ export default function Services() {
             <Reveal className="svcsec__copy">
               <div className="svcsec__head">
                 <span className="svcblock__icon"><Icon name={s.icon} size={24} /></span>
-                <h2>{s.name}</h2>
+                <Words as="h2">{s.name}</Words>
               </div>
               <p className="svcsec__intro">{s.intro}</p>
 
@@ -119,7 +120,7 @@ export default function Services() {
         <div className="container">
           <div className="center maxw" style={{ margin: '0 auto 40px' }}>
             <span className="kicker" style={{ justifyContent: 'center' }}>How we work</span>
-            <h2>From first call to ongoing support</h2>
+            <Words as="h2">From first call to ongoing support</Words>
           </div>
           <ol className="steps">
             {process.map((p, i) => (
@@ -136,7 +137,7 @@ export default function Services() {
       <section className="cta">
         <div className="container cta__inner">
           <div>
-            <h2>Tell us what you need.</h2>
+            <Words as="h2">Tell us what you need.</Words>
             <p>We reply with a written scope, timeline and price.</p>
           </div>
           <div className="cta__actions">

@@ -2,6 +2,7 @@ import { Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
+import Motion from './components/Motion.jsx'
 import PageMeta from './components/PageMeta.jsx'
 import Home from './pages/Home.jsx'
 import About from './pages/About.jsx'
@@ -33,6 +34,7 @@ export default function App() {
       <ScrollToTop />
       <PageMeta />
       <a href="#main" className="skiplink">Skip to content</a>
+      <Motion />
       <Navbar />
       <main id="main">
         <Routes>

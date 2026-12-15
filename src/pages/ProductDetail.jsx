@@ -4,6 +4,7 @@ import Reveal from '../components/Reveal.jsx'
 import { Icon } from '../components/Icons.jsx'
 import { products, whatsappLink } from '../data/site.js'
 import NotFound from './NotFound.jsx'
+import Words from '../components/Words.jsx'
 
 const STATUS = {
   live: { label: 'Live', cls: 'status--live' },
@@ -50,7 +51,7 @@ export default function ProductDetail() {
         <div className={`container povw ${phone ? 'povw--phone' : ''} `}>
           <Reveal className="povw__copy">
             <span className="kicker">Overview</span>
-            <h2>{p.overview.title}</h2>
+            <Words as="h2">{p.overview.title}</Words>
             {p.overview.text.map((t, i) => <p key={i} className="povw__p">{t}</p>)}
             {p.screens && (
               <ul className="povw__facts">
@@ -82,7 +83,7 @@ export default function ProductDetail() {
             <div className="eyrow" style={{ marginBottom: 32 }}>
               <div>
                 <span className="kicker">Catalogue</span>
-                <h2>{p.catalogue.title}</h2>
+                <Words as="h2">{p.catalogue.title}</Words>
               </div>
               <p className="lead" style={{ marginBottom: 0 }}>{p.catalogue.note}</p>
             </div>
@@ -117,7 +118,7 @@ export default function ProductDetail() {
         <div className="container">
           <div className="center maxw" style={{ margin: '0 auto 36px' }}>
             <span className="kicker" style={{ justifyContent: 'center' }}>Features</span>
-            <h2>What {p.name} does</h2>
+            <Words as="h2">What {p.name} does</Words>
           </div>
           <div className={`capgrid capgrid--${Math.min(p.groups.length, 4)}`}>
             {p.groups.map((g, i) => (
@@ -137,7 +138,7 @@ export default function ProductDetail() {
           <div className="container">
             <div className="center maxw" style={{ margin: '0 auto 40px' }}>
               <span className="kicker" style={{ justifyContent: 'center' }}>Pricing</span>
-              <h2>{p.pricing.title}</h2>
+              <Words as="h2">{p.pricing.title}</Words>
               <p className="lead" style={{ margin: '0 auto' }}>{p.pricing.note}</p>
             </div>
             <div className={`pricegrid pricegrid--${p.pricing.plans.length}`}>
@@ -185,7 +186,7 @@ export default function ProductDetail() {
       <section className="section services-sec">
         <div className="container">
           <span className="kicker">More from Nexusora</span>
-          <h2 style={{ marginBottom: 26 }}>Our other platforms</h2>
+          <Words as="h2" style={{ marginBottom: 26 }}>Our other platforms</Words>
           <div className="prodgrid prodgrid--3">
             {others.map(o => (
               <article key={o.slug} className="prodcard">
@@ -205,7 +206,7 @@ export default function ProductDetail() {
       <section className="cta">
         <div className="container cta__inner">
           <div>
-            <h2>{p.status === 'demo' ? `See ${p.name} on your own structure.` : `Questions about ${p.name}?`}</h2>
+            <Words as="h2">{p.status === 'demo' ? `See ${p.name} on your own structure.` : `Questions about ${p.name}?`}</Words>
             <p>{p.status === 'demo' ? 'Book a guided demo and we will set it up around your branches, departments and pay.' : 'Call or WhatsApp us, or send a message and we will get back to you.'}</p>
           </div>
           <div className="cta__actions">

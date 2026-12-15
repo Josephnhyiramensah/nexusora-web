@@ -3,6 +3,7 @@ import PageHeader from '../components/PageHeader.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { Icon } from '../components/Icons.jsx'
 import { products } from '../data/site.js'
+import Words from '../components/Words.jsx'
 
 const STATUS = {
   live: { label: 'Live', cls: 'status--live' },
@@ -27,7 +28,7 @@ export default function ProductsIndex() {
                   <span className="prodcard__tag">{p.tag}</span>
                   <span className={`status status--sm ${STATUS[p.status].cls}`}>{STATUS[p.status].label}</span>
                 </div>
-                <h2>{p.name}</h2>
+                <Words as="h2">{p.name}</Words>
                 <p className="muted">{p.summary}</p>
                 <ul className="prodcard__points prodrow__points">
                   {p.points.map((pt, j) => <li key={j}><Icon name="check" size={16} /> {pt}</li>)}
@@ -49,7 +50,7 @@ export default function ProductsIndex() {
       </section>
       <section className="cta">
         <div className="container cta__inner">
-          <div><h2>Not sure which platform fits?</h2><p>Tell us how your business runs and we will recommend the right one, or build what you need.</p></div>
+          <div><Words as="h2">Not sure which platform fits?</Words><p>Tell us how your business runs and we will recommend the right one, or build what you need.</p></div>
           <div className="cta__actions">
             <Link to="/contact" className="btn">Talk to us</Link>
             <Link to="/services" className="btn btn--on-dark">Our services</Link>
