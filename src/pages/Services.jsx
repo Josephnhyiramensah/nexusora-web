@@ -36,7 +36,7 @@ function ServiceVisual({ s }) {
     )
   }
   if (s.image) {
-    return <figure className="svcsec__img"><img src={s.image.src} alt={s.image.alt} loading="lazy" /></figure>
+    return <figure className="svcsec__img"><img src={s.image.src} alt={s.image.alt} loading="lazy" style={s.image.position ? { objectPosition: s.image.position } : undefined} /></figure>
   }
   return (
     <div className="svcsec__panel">

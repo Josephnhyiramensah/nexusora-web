@@ -10,7 +10,7 @@ export const services = [
     offer: ['Business and management systems', 'Websites and e-commerce stores', 'Client and staff portals', 'Web apps that install on phones and computers', 'Paystack and mobile-money payments', 'APIs and integrations between systems'],
     deliver: ['Source code in a private repository', 'Hosting, SSL certificate and backups set up', 'User guide and handover training', 'Support and maintenance agreement'],
     note: 'Built with React, Node.js, MongoDB, Python and Django, hosted on DigitalOcean behind Cloudflare.',
-    image: { src: '/images/nexusora-developer-at-work.jpg', alt: 'Nexusora developer at work' },
+    image: { src: '/images/nexusora-developer-at-work.jpg', alt: 'Nexusora developer at work', position: '50% 27%' },
   },
   {
     slug: 'subscription-software', group: 'build', icon: 'globe',
