@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import PageHeader from '../components/PageHeader.jsx'
+import { MailTo } from '../components/EmailLink.jsx'
 import { Icon } from '../components/Icons.jsx'
 import { products, company, tel } from '../data/site.js'
 
@@ -27,7 +28,7 @@ export default function NotFound() {
               ))}
             </ul>
             <p className="muted notfound__help">
-              Need help finding something? Call <a href={tel(company.phone)}>{company.phoneLocal}</a> or email <a href={`mailto:${company.email}`}>{company.email}</a>.
+              Need help finding something? Call <a href={tel(company.phone)}>{company.phoneLocal}</a> or email <MailTo address={company.email} />.
             </p>
           </div>
         </div>

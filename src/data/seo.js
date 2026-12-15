@@ -1,6 +1,7 @@
 // Page titles and descriptions. Used in the browser (PageMeta) and at build
 // time (scripts/build-meta.mjs) to write a static <head> for every route.
 import { company, products } from './site.js'
+import { legalPages } from './legal.js'
 
 export const SITE_URL = company.siteUrl
 export const SITE_NAME = company.name
@@ -49,6 +50,7 @@ export const pages = [
     title: t('Contact Us'),
     description: `Call or WhatsApp ${company.lines.map(l => l.local).join(' or ')}, email ${company.email}, or visit our offices in Atonsu, Kumasi and Taiman, Accra.`,
   },
+  ...legalPages.map(l => ({ path: l.path, title: t(l.title), description: l.intro })),
 ]
 
 export const notFound = {

@@ -101,7 +101,7 @@ export default function Services() {
               {s.programmes && <p className="svcsec__note">Fees depend on the programme, the number of learners and where the training takes place. Contact us for a quote.</p>}
 
               <div className="svcsec__actions">
-                <Link to="/contact" className="btn btn--navy">{s.programmes ? 'Enquire about training' : 'Request a quote'}</Link>
+                <Link to={s.programmes ? '/contact?topic=training' : '/contact?topic=quote'} className="btn btn--navy">{s.programmes ? 'Enquire about training' : 'Request a quote'}</Link>
                 {s.related
                   ? <Link to={s.related.to} className="textlink">{s.related.label} <Icon name="arrow" size={16} className="arw" /></Link>
                   : <a href={whatsappLink(`Hello Nexusora, I would like to discuss ${s.name}.`)} className="textlink" target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={16} /> Discuss on WhatsApp</a>}

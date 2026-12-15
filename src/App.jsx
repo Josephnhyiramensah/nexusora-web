@@ -11,6 +11,8 @@ import ProductsIndex from './pages/ProductsIndex.jsx'
 import ProductDetail from './pages/ProductDetail.jsx'
 import Contact from './pages/Contact.jsx'
 import Clients from './pages/Clients.jsx'
+import LegalPage from './pages/LegalPage.jsx'
+import { legal } from './data/legal.js'
 import NotFound from './pages/NotFound.jsx'
 
 function ScrollToTop() {
@@ -42,6 +44,9 @@ export default function App() {
           <Route path="/company/leadership" element={<Leadership />} />
           <Route path="/clients" element={<Clients />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/privacy" element={<LegalPage page={legal.privacy} />} />
+          <Route path="/terms" element={<LegalPage page={legal.terms} />} />
+          <Route path="/refunds" element={<LegalPage page={legal.refunds} />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

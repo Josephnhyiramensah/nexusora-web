@@ -37,7 +37,7 @@ export const products = [
         { name: 'Free trial', price: 'GHS 0', period: '30 days', items: ['2 user accounts', '1 accountant', 'Core accounting modules', 'Journals, invoicing and reports'], cta: { label: 'Start free trial', href: 'https://nexusorabooks.com/register', external: true } },
         { name: 'Starter', price: 'GHS 300', period: 'per month', items: ['5 user accounts', '2 accountants', 'All core modules', 'Inventory and fixed assets', 'Payroll (PAYE and SSNIT)', 'Recurring invoices', 'Branded PDF and Excel exports', 'Email support'], cta: { label: 'Choose Starter', href: 'https://nexusorabooks.com/register', external: true } },
         { name: 'Professional', price: 'GHS 990', period: 'per month', badge: 'Most popular', items: ['20 user accounts', '5 accountants', 'Everything in Starter', 'AI anomaly detection', 'AI cash-flow forecast', 'Smart categorisation', 'Multi-currency invoicing', 'Bank and MoMo reconciliation', 'Audit trail', 'Priority support'], cta: { label: 'Choose Professional', href: 'https://nexusorabooks.com/register', external: true } },
-        { name: 'Enterprise', price: 'GHS 2,400', period: 'per month', items: ['Unlimited users', 'Unlimited accountants', 'Everything in Professional', 'Approval workflows (maker-checker)', 'API access', 'White-label option', 'Dedicated support', 'Custom onboarding'], cta: { label: 'Contact us', href: '/contact' } },
+        { name: 'Enterprise', price: 'GHS 2,400', period: 'per month', items: ['Unlimited users', 'Unlimited accountants', 'Everything in Professional', 'Approval workflows (maker-checker)', 'API access', 'White-label option', 'Dedicated support', 'Custom onboarding'], cta: { label: 'Contact us', href: '/contact?topic=quote&product=books' } },
       ],
     },
     audience: ['Trading and retail businesses', 'Manufacturers and processors', 'Professional service firms', 'Schools and institutions', 'NGOs and associations', 'Growing SMEs'],
@@ -112,7 +112,7 @@ export const products = [
     summary: 'HR and payroll for organisations with branches in one or more countries: employee records, organisation structure, payroll, attendance, leave and HR analytics.',
     lead: 'HR and payroll for organisations that have outgrown spreadsheets. Employee records, organisation structure, payroll, attendance and leave, with built-in HR analytics, for companies with branches in one country or several.',
     points: ['Employee records and documents', 'Payroll runs and payslips', 'Attendance and leave', 'HR analytics and dashboards'],
-    primary: { label: 'Request a demo', href: '/contact' },
+    primary: { label: 'Request a demo', href: '/contact?topic=demo&product=workforce' },
     secondary: { label: 'WhatsApp us', whatsapp: 'Hello Nexusora, I would like a demo of Nexusora Workforce.' },
     overview: {
       title: 'Your people, structured and accounted for',

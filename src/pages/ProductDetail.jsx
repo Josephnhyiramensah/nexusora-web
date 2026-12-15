@@ -209,7 +209,7 @@ export default function ProductDetail() {
             <p>{p.status === 'demo' ? 'Book a guided demo and we will set it up around your branches, departments and pay.' : 'Call or WhatsApp us, or send a message and we will get back to you.'}</p>
           </div>
           <div className="cta__actions">
-            <Link to="/contact" className="btn">{p.status === 'demo' ? 'Request a demo' : 'Contact us'}</Link>
+            <Link to={`/contact?topic=${p.status === 'demo' ? 'demo' : 'support'}&product=${p.slug}`} className="btn">{p.status === 'demo' ? 'Request a demo' : 'Contact us'}</Link>
             <a href={whatsappLink(`Hello Nexusora, I have a question about ${p.name}.`)} className="btn btn--on-dark" target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={17} /> WhatsApp</a>
           </div>
         </div>

@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import { company, products, services, whatsappLink } from '../data/site.js'
 import { Icon } from './Icons.jsx'
 import Logo from './Logo.jsx'
+import { MailTo } from './EmailLink.jsx'
+import { legalPages } from '../data/legal.js'
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -21,7 +23,7 @@ export default function Footer() {
                 </div>
               ))}
             </div>
-            <a href={`mailto:${company.email}`} className="footer__contact"><Icon name="mail" size={18} /> {company.email}</a>
+            <MailTo address={company.email} className="footer__contact"><Icon name="mail" size={18} /> {company.email}</MailTo>
           </div>
 
           <div className="footer__cols">
@@ -59,6 +61,9 @@ export default function Footer() {
 
         <div className="footer__bar">
           <span>© {year} {company.name}. All rights reserved.</span>
+          <nav className="footer__legal" aria-label="Legal">
+            {legalPages.map(l => <Link key={l.path} to={l.path}>{l.title}</Link>)}
+          </nav>
           <span className="footer__tag">{company.tagline}</span>
         </div>
       </div>
