@@ -60,7 +60,7 @@ export default function Footer() {
         </div>
 
         <div className="footer__bar">
-          <span>© {year} {company.name}. All rights reserved.</span>
+          <span suppressHydrationWarning>© {year} {company.name}. All rights reserved.</span>
           <nav className="footer__legal" aria-label="Legal">
             {legalPages.map(l => <Link key={l.path} to={l.path}>{l.title}</Link>)}
           </nav>

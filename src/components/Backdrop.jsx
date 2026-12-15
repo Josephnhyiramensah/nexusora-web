@@ -1,18 +1,30 @@
 import { useMemo, useState, useEffect } from 'react'
 
-// Twinkling starfield — deterministic per mount, respects reduced motion.
+// Small seeded random generator: the same stars on the built page and in the
+// browser, so the prerendered markup matches what React draws.
+function seeded(seed) {
+  return () => {
+    seed = (seed + 0x6D2B79F5) | 0
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+// Twinkling starfield, the same on every load; respects reduced motion.
 function StarField({ count = 82 }) {
   const stars = useMemo(() => {
+    const random = seeded(2025)
     const out = []
     for (let i = 0; i < count; i++) {
-      const big = Math.random() < 0.12
+      const big = random() < 0.12
       out.push({
-        left: Math.random() * 100,
-        top: Math.random() * 100,
-        size: big ? 2.6 + Math.random() * 1.4 : Math.random() * 1.6 + 0.8,
-        delay: Math.random() * 6,
-        dur: 2.6 + Math.random() * 4,
-        gold: Math.random() < 0.26,
+        left: random() * 100,
+        top: random() * 100,
+        size: big ? 2.6 + random() * 1.4 : random() * 1.6 + 0.8,
+        delay: random() * 6,
+        dur: 2.6 + random() * 4,
+        gold: random() < 0.26,
         big,
       })
     }
